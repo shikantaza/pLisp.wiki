@@ -66,16 +66,16 @@ Linux
 You will need GCC and the make utility to install pLisp. In addition, the following dependencies need to be taken care of:
 
 * Flex and Bison
-* The GTK 3.0 development package (libgtk-3-dev)
-* The GtkSourceView development package (libgtksourceview-3.0-dev)
-* The Tiny C Compiler development package (libtcc-dev)
-* The libffi package (libffi6)
+* The link:http://www.gtk.org/[GTK+] 3.0 development package (libgtk-3-dev)
+* The link:https://wiki.gnome.org/Projects/GtkSourceView[GtkSourceView] development package (libgtksourceview-3.0-dev)
+* The link:http://bellard.org/tcc/[Tiny C Compiler] development package (libtcc-dev)
+* The link:https://sourceware.org/libffi/[libffi] package (libffi6)
 
 All these packages can be installed using the package manager that comes with your distro.
 
 Windows
 ~~~~~~~
-* Install the MinGW Windows bundles for GTK3 and GtkSourceView3
+* Install the MinGW Windows bundles for link:https://sourceforge.net/projects/gtk-mingw/[GTK3] and link:https://sourceforge.net/projects/gtk-mingw/files/gtksourceview3/[GtkSourceView3]
 * Unzip the contents of plisp_windows.zip to the location of your choice
 
 How do I report bugs and other issues?
