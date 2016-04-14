@@ -1,5 +1,5 @@
 pLisp Wiki
 ~~~~~~~~~~
-link:../Readme[pLisp FAQ]
+link:../FAQ[pLisp FAQ]
 
 link:../Screenshots[Screenshots]
