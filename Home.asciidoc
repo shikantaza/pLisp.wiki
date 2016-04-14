@@ -4,6 +4,6 @@ link:../wiki/FAQ[FAQ]
 
 link:../wiki/Screenshots[Screenshots]
 
-link:https://github.com/shikantaza/pLisp/blob/master/doc/pLisp_User_Manual.pdf[User Manual]
+link:https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[User Manual]
 
-link:https://github.com/shikantaza/pLisp/blob/master/doc/help.html[Language Reference]
+link:http://htmlpreview.github.com/?https://github.com/shikantaza/pLisp/blob/master/doc/help.html[Language Reference]
