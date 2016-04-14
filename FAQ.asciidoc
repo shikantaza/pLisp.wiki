@@ -1,4 +1,4 @@
-<<what-is-lisp, What is pLisp?>>
+<<what-is-plisp, What is pLisp?>>
 
 <<bookmark2, What features does pLisp support?>>
 
