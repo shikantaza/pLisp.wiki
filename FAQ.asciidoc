@@ -1,28 +1,28 @@
-<<bookmark1, What is pLisp?>>
+<<what-is-plisp, What is pLisp?>>
 
-<<bookmark2, What features does pLisp support?>>
+<<what-features-does-plisp-support, What features does pLisp support?>>
 
-<<bookmark3, What dialect of Lisp is pLisp based on?>>
+<<what-dialect-of-lisp-is-plisp-based-on, What dialect of Lisp is pLisp based on?>>
 
-<<bookmark4, Why do we need yet another Lisp system?>>
+<<why-do-we-need-yet-another-lisp-system, Why do we need yet another Lisp system?>>
 
-<<bookmark5, What platforms is pLisp available on?>>
+<<what-platforms-is-plisp-available-on, What platforms is pLisp available on?>>
 
-<<bookmark6, What about the license?>>
+<<what-about-the-license, What about the license?>>
 
-<<bookmark7, How do I install pLisp?>>
+<<how-do-i-install-plisp, How do I install pLisp?>>
 
-<<bookmark8, What do I need to install pLisp?>>
+<<what-do-i-need-to-install-plisp, What do I need to install pLisp?>>
 
-<<bookmark9, How do I report bugs and other issues?>>
+<<how-do-i-report-bugs-and-other-issues, How do I report bugs and other issues?>>
 
-<<bookmark10, Where is the documentation?>>
+<<where-is-the-documentation, Where is the documentation?>>
 
-[[bookmark1]]What is pLisp?
+What is pLisp?
+--------------
 
 pLisp is an integrated development environment for Lisp. While it aims to be a friendly Lisp development system for beginners, its feature-set is comprehensive enough to address the needs of a small-to-medium sized Lisp project.
 
-[[bookmark2]]
 What features does pLisp support?
 ---------------------------------
 * Basic operators like CAR, CDR, and other language primitives
@@ -37,34 +37,28 @@ What features does pLisp support?
 * Continuations
 * Graphical IDE with context-sensitive help, syntax colouring and autocomplete
 
-[[bookmark3]]
 What dialect of Lisp is pLisp based on?
 ---------------------------------------
 pLisp is not based on any single Lisp dialect, but draws inspiration from Scheme. However, its macro system is based on Common Lisp (backquote, comma and comma-at).
 
-[[bookmark4]]
 Why do we need yet another Lisp system?
 ---------------------------------------
 pLisp started out as a hobby project, an implementation of an interpreter embodying the concepts in Paul Graham's "Roots of Lisp". As its feature-set kept growing, my dissatisfaction with existing Lisp development systems and my missing the beauty, power and elegance of Smalltalk environments in these systems prompted me to make pLisp more than just a command-line interpreter and add features like a system browser, workspace, and other good stuff.
 
 My current objective with pLisp is for it to serve as a) a friendly Lisp environment for beginners and b) an end-to-end demonstration of the construction of a Lisp-based programming language system from scratch (object system design, virtual machines and intermediate code generation, garbage collection, serialization, just-in-time compilation, exceptions/continuations, and so on). And also serve as my personal programming environment, of course.
 
-[[bookmark5]]
 What platforms is pLisp available on?
 -------------------------------------
 pLisp should work in any POSIX-compliant system (including Cygwin), however it has been tested mainly on Linux. It's also available for Windows.
 
-[[bookmark6]]
 What about the license?
 -----------------------
 pLisp is licensed under GPL v3.
 
-[[bookmark7]]
 How do I install pLisp?
 -----------------------
 pLisp is installed by the standard './configure', 'make' and 'sudo make install' commands in the directory where you downloaded/extracted the pLisp files. The Windows version is shipped as a zip file which you simply have to unzip in the location of your choice.
 
-[[bookmark8]]
 What do I need to install pLisp?
 --------------------------------
 Linux
@@ -84,12 +78,10 @@ Windows
 * Install the MinGW Windows bundles for GTK3 and GtkSourceView3
 * Unzip the contents of plisp_windows.zip to the location of your choice
 
-[[bookmark9]]
 How do I report bugs and other issues?
 --------------------------------------
 You can email me at rajesh dot jayaprakash @ gmail dot com
 
-[[bookmark10]]
 Where is the documentation?
 ---------------------------
 Online help is available within pLisp, a user manual and a language reference document are also available. I have link:http://shikantaza.blogspot.com/2013/04/building-lisp-interpreter-from-scratch.html[some blog posts] that talk about pLisp internals. I may expand these posts into a developers' manual in the future.
