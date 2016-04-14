@@ -18,8 +18,8 @@
 
 <<bookmark10, Where is the documentation?>>
 
-[[bookmark1]]What is pLisp?
---------------
+[[bookmark1]]
+What is pLisp?
 
 pLisp is an integrated development environment for Lisp. While it aims to be a friendly Lisp development system for beginners, its feature-set is comprehensive enough to address the needs of a small-to-medium sized Lisp project.
 
