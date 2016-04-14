@@ -16,8 +16,12 @@ image:https://github.com/shikantaza/pLisp/blob/master/screenshots/file_browser.p
 
 Callers Window
 ~~~~~~~~~~~~~~
-image:https://github.com/shikantaza/pLisp/blob/master/screenshots/callers.png[pLisp callers]
+image:https://github.com/shikantaza/pLisp/blob/master/screenshots/callers.png[pLisp Callers Window]
 
 Debugger
 ~~~~~~~~
 image:https://github.com/shikantaza/pLisp/blob/master/screenshots/debugger.png[pLisp Debugger]
+
+Help Window
+~~~~~~~~~~~
+image:https://github.com/shikantaza/pLisp/blob/master/screenshots/help_window.png[pLisp Helo Window]
