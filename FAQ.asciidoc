@@ -49,7 +49,7 @@ My current objective with pLisp is for it to serve as a) a friendly Lisp environ
 
 What platforms is pLisp available on?
 -------------------------------------
-pLisp should work in any POSIX-compliant system (including Cygwin), however it has been tested mainly on Linux. It's also available for Windows.
+pLisp is available for Linux, OS X and Windows (using MSYS2).
 
 What about the license?
 -----------------------
@@ -73,21 +73,43 @@ You will need GCC and the make utility to install pLisp. In addition, the follow
 
 All these packages can be installed using the package manager that comes with your distro.
 
+OS X
+~~~~
+
+* Install pkg-config using link:http://brew.sh[Homebrew]
+
+* Install GTK3 using the link:https://wiki.gnome.org/Projects/GTK+/OSX/Building[jhbuild] system:
+
+    ./gtk-osx-build-setup.sh
+    jhbuild bootstrap
+    jhbuild build meta-gtk-osx-bootstrap meta-gtk-osx-gtk3
+
+* Install GtkSourceView3, again using jhbuild:
+
+    jhbuild build gtksourceview3
+
+* Install the link:http://bellard.org/tcc/[Tiny C Compiler]. You will have to do it the './configure; make; sudo make install' way.
+
+* Install pLisp by entering into a jhbuild shell and typing './configure', 'make' and 'sudo make install' at the command line after navigating to the directory to which you downloaded/extracted the pLisp files.
+
+Note: tcc on OS X throws up a lot of warnings when running pLisp. These warnings can be ignored. One option is to redirect them to /dev/null (plisp 2>/dev/null). I'm working on this.
+
 Windows
 ~~~~~~~
-* Install the MinGW Windows bundles for link:https://sourceforge.net/projects/gtk-mingw/[GTK3] and link:https://sourceforge.net/projects/gtk-mingw/files/gtksourceview3/[GtkSourceView3]. Note: to get decent 
-fonts, you may have to create a file called settings.ini in the <GTK3 dir>\etc\gtk-3.0 directory 
-with these contents:
+* Install link:www.msys2.org[MSYS2]
 
-    [Settings]
-    gtk-xft-antialias = 1
-    gtk-xft-rgba = rgb
+* Install gcc, make, flex, bison, pkg-config, GTK3, GtkSourceView3 using the pacman utility from an MSYS2 shell:
 
-* Unzip the contents of plisp_windows-0.1.zip to the location of your choice
+    pacman -S <package name>
 
+* Install the link:http://bellard.org/tcc/[Tiny C Compiler]. You will have to do it the './configure; make; sudo make install' way.
+
+* Install pLisp from the MSYS2 shell by './configure', 'make' and 'sudo make install' at the command line after navigating to the directory to which you downloaded/extracted the pLisp files.
+
+Note: pLisp can be installed on Cygwin; however, issues with compiling TCC on Cygwin make this quite cumbersome.
 How do I report bugs and other issues?
 --------------------------------------
-You can email me at rajesh dot jayaprakash at gmail dot com
+You can email me at rajesh dot jayaprakash at gmail dot com, or use the ‘Issues’ feature above.
 
 Where is the documentation?
 ---------------------------
