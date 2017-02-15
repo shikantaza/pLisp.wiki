@@ -107,6 +107,7 @@ Windows
 * Install pLisp from the MSYS2 shell by './configure', 'make' and 'sudo make install' at the command line after navigating to the directory to which you downloaded/extracted the pLisp files.
 
 Note: pLisp can be installed on Cygwin; however, issues with compiling TCC on Cygwin make this quite cumbersome.
+
 How do I report bugs and other issues?
 --------------------------------------
 You can email me at rajesh dot jayaprakash at gmail dot com, or use the ‘Issues’ feature above.
