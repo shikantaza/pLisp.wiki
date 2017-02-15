@@ -57,7 +57,7 @@ pLisp is licensed under GPL v3.
 
 How do I install pLisp?
 -----------------------
-pLisp is installed by the standard './configure', 'make' and 'sudo make install' commands in the directory where you downloaded/extracted the pLisp files. The Windows version is shipped as a zip file which you simply have to unzip in the location of your choice.
+pLisp is installed by the standard './configure', 'make' and 'sudo make install' commands in the directory where you downloaded/extracted the pLisp files.
 
 What do I need to install pLisp?
 --------------------------------
