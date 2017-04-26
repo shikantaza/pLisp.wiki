@@ -15,7 +15,7 @@ File Browser
 image:https://github.com/shikantaza/pLisp/blob/master/screenshots/file_browser.png[pLisp File Browser]
 
 Referrers Window
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~
 image:https://github.com/shikantaza/pLisp/blob/master/screenshots/callers.png[pLisp Referrers Window]
 
 Debugger
