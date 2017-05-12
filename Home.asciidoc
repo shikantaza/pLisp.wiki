@@ -8,4 +8,4 @@ link:https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[Us
 
 link:http://htmlpreview.github.com/?https://github.com/shikantaza/pLisp/blob/master/doc/help.html[Language Reference]
 
-link:https://github.com/shikantaza/pLisp/downloads[Downloads]
+link:https://github.com/shikantaza/pLisp/tree/master/downloads[Downloads]
