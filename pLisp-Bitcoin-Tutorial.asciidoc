@@ -57,7 +57,7 @@ Enter the following text in the Workspace window and evaluate it:
 
 This will, as you might have guessed, load the shared library `testlibcurl.so` (assuming the system is Linux; for Windows it would be `testlibcurl.dll`). You will see a response in the Transcript window as well (`NIL`).
 
-Now you can make a call to the get_payload() function in the shared library:
+Now you can make a call to the `get_payload()` function in the shared library:
 
   (let ((x (string "www.example.com")))
     (call-foreign-function "get_payload" character-pointer ((x character-pointer))))
