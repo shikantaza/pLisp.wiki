@@ -62,7 +62,7 @@ Now you can make a call to the `get_payload()` function in the shared library:
   (let ((x (string "www.example.com")))
     (call-foreign-function "get_payload" character-pointer ((x character-pointer))))
 
-What this code says is a) there is a (foreign) function called `get_payload()` that takes a character pointer (i.e., a string) as input and returns a character pionter (another string) as output and b) call this function with the input "www.example.com". The input string is converted from an immutable string constant to a mutable string object using the `string` operator. This is needed to pass string arguments to foreign functions.
+What this code says is a) there is a (foreign) function called `get_payload()` that takes a character pointer (i.e., a string) as input and returns a character pionter (another string) as output and b) call this function with the input "www.example.com". The input string is converted from an immutable string constant to a mutable string object using the pLisp `string` operator. This is needed to pass string arguments to foreign functions.
 
 You will see the output of this function displayed in the Transcript window in the form of HTML markup (it might be a good idea to clear the contents of the Transcript window before this using the broom toolbar button).
 
