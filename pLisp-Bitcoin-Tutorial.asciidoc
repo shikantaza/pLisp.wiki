@@ -47,7 +47,7 @@ After the successful creation of the package, navigate to the package using the 
 
   (in-package "bitcoin-example")
 
-You will notice that the title of the Workspace window now reflects the fact that we are in the bitcoin-example package.
+You will notice that the title of the Workspace window now reflects the fact that we are in the `bitcoin-example` package.
 
 image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_bitcoin/in_package.png[Workspace Title]
 
