@@ -96,7 +96,7 @@ Testing the Client
 ------------------ 
 
 Now you are ready to test the client. Pick an existing bitcoin transaction hash (e.g. `b6f6991d03df0e2e04dafffcd6bc418aac66049e2cd74b80f14ac86db1e3f0da`) and invoke `fetch-transaction` on it (remember to clear the contents of the Transcript window first):
-`
+
   (fetch-transaction "b6f6991d03df0e2e04dafffcd6bc418aac66049e2cd74b80f14ac86db1e3f0da")
 
 If all went well, you will see the JSON string corresponding to this transaction in the Transcript window:
