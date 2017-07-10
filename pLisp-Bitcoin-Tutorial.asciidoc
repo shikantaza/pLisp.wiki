@@ -13,7 +13,7 @@ The first step is to create the shared library using the libcurl package. Instal
 
   sudo apt-get install libcurl-dev-gnutls
 
-Next, build the shared library using the source file provided here (this code is based on the example provided https://curl.haxx.se/libcurl/c/getinmemory.html[here]):
+Next, build the shared library using the source file provided https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_bitcoin/testlibcurl.c[here] (this code is based on the example provided https://curl.haxx.se/libcurl/c/getinmemory.html[here]):
 
   gcc -c -fPIC testlibcurl.c -o testlibcurl.o -lcurl
   gcc -shared -W1,-soname,testlibcurl.so -o testlibcurl.so testlibcurl.o -lcurl
