@@ -83,7 +83,7 @@ Enter the following code in the Workspace window (ensure that you're in the newl
     (let ((url (concat-strings "https://blockchain.info/rawtx/" txn-hash)))
       (call-foreign-function "get_payload" character-pointer ((url character-pointer)))))
 
-You will see the successful acknwledgement of the creation of the function in the Transcript. You can also verify this by navigating to the bitcoin-example package in the System Browser.
+You will see the successful acknowledgement of the creation of the function in the Transcript. You can also verify this by navigating to the bitcoin-example package in the System Browser.
 
 One improvement we could have made to our approach is to encapsulate the call to get_payload() in a pLisp function called get-payload:
 
