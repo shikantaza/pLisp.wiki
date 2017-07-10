@@ -1,0 +1,108 @@
+Introduction
+~~~~~~~~~~~~
+This tutorial walks you through developing a rudimentary Bitcoin client using pLisp. The objective is to demonstrate how to use the different pLisp features like packages, the foreign function interface, and the pLisp UI elements, rather than to build rich Bitcoin functionality.
+
+It is assumed that you have successfully installed pLisp. Please refer to the https://github.com/shikantaza/pLisp/wiki/FAQ[installation] section in the pLisp Wiki or to the https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[pLisp user manual] (also available in the distribution set) if you have not done so.
+
+We will be using the https://blockchain.info/api[JSON API] provided by https://blockchain.info/[blockchain.info] to query for Bitcoin entities (more specifically, Bitcoin transactions) in this tutorial. We will do this by using the https://curl.haxx.se/libcurl/[libcurl] library to talk to blockchain.info, and encapsulate the libcurl bits in a shared library. The shared library will be invoked from pLisp using the `call-foreign-function` library function.
+
+Creating the Shared Library
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The first step is to create the shared library using the libcurl package. Install the libcurl development package by using the package manager of your choice. For example:
+
+  sudo apt-get install libcurl-dev-gnutls
+
+Next, build the shared library using the source file provided here (this code is based on the example provided https://curl.haxx.se/libcurl/c/getinmemory.html[here]):
+
+  gcc -c -fPIC testlibcurl.c -o testlibcurl.o -lcurl
+  gcc -shared -W1,-soname,testlibcurl.so -o testlibcurl.so testlibcurl.o -lcurl
+
+This will create the `testlibcurl.so` shared library in the current directory. Make this shared library available for use by either copying it to /usr/lib or by creating a symlink to it at /usr/lib (`ln -s`).
+
+The shared library exports a function called `get_payload()` that, given a URL encoded as a character string, returns a character string containing the response from the server corresponding to that URL.
+
+Testing the Shared Library
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Now you're ready to test the shared library.
+
+Invoke pLisp, either from the command line, or from the file explorer/manager of your choice. You will be presented with the Transcript window as shown (note: if you are invoking pLisp using a pre-existing image, your results may be different, depending on what was saved to that image):
+
+<pLisp Transcript screenshot>
+
+Now open the Workspace window either by clicking on the Workspace icon in the toolbar, or by pressing F7. The Workspace should appear as indicated:
+
+<pLisp Workspace window screenshot>
+
+Click on the broom icon in the Workspace window to clear its contents. You are now ready to type stuff into the window.
+
+We will create a package called 'bitcoin-example' to store the pLisp objects created in this example. You can do this by typing the following code in the Workspace and executing it either by pressing Control+Enter or by selecting the text and clicking on the Evaluate button on the toolbar:
+
+  (create-package "bitcoin-example")
+
+An alternate way to create the package is to invoke the System Browser from the Transcript window and use the 'Create Package' toolbar button in the System Browser. Feel free to use either of these methods.
+
+After the successful creation of the packge, navigate to the package using the in-package command:
+
+  (in-package "bitcoin-example")
+
+You will notice that the title of the Workspace window now reflects the fact that we are in the bitcoin-example package.
+
+<screenshot of Workspace title bar>
+
+Enter the following text in the Workspace window and evaluate it:
+
+  (load-foreign-library "testlibcurl")
+
+This will, as you might have guessed, load the shared library testlibcurl.so (assuming the system is Linux; for Windows it would be testlibcurl.dll). You will see a response in the Transcript window as well (NIL).
+
+Now you can make a call to the get_payload() function in the shared library:
+
+  (let ((x (string "www.example.com")))
+    (call-foreign-function "get_payload" character-pointer ((x character-pointer))))
+
+What this code says is a) there is a (foreign) function called get_payload() that takes a character pointer (i.e., a string) as input and returns a character pionter (another string) as output and b) call this function with the input "www.example.com". The input string is converted from an immutable string constant to a mutable string object using the 'string' operator. This is needed to pass string arguments to foreign functions.
+
+You will see the output of this function displayed in the Transcript window in the form of HTML markup (it might be a good idea to clear the contents of the Transcript window before this using the broom toolbar button).
+
+<Transcript window screenshot with output from example.com>
+
+(Note: If you are behind a proxy, ensure that libcurl can make use of this proxy by suitably setting the http_proxy and https_proxy environment variables)
+
+We are now ready with the plumbing needed to code our Bitcoin interface.
+
+The pLisp Interface to Bitcoin
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The pLisp interface to Bitcoin will consist of a single function, fetch-transaction. This function will take a hashed Bitcoin transaction as input, and return the details of the transaction in JSON format by using the API for a single transaction (https://blockchain.info/rawtx/$tx_hash).
+
+Enter the following code in the Workspace window (ensure that you're in the newly-created bitcoin-example package):
+
+  (defun fetch-transaction (txn-hash)
+    (let ((url (concat-strings "https://blockchain.info/rawtx/" txn-hash)))
+      (call-foreign-function "get_payload" character-pointer ((url character-pointer)))))
+
+You will see the successful acknwledgement of the creation of the function in the Transcript. You can also verify this by navigating to the bitcoin-example package in the System Browser.
+
+One improvement we could have made to our approach is to encapsulate the call to get_payload() in a pLisp function called get-payload:
+
+  (defun get-payload (url)
+    (call-foreign-function "get_payload" character-pointer ((url character-pointer))))
+
+This would introduce a layer of abstraction between our client and the shared ibrary, which is a Good Thing (tm).
+
+Testing the Client
+------------------ 
+
+Now you are ready to test the client. Pick an existing bitcoin transaction hash (e.g. b6f6991d03df0e2e04dafffcd6bc418aac66049e2cd74b80f14ac86db1e3f0da) and invoke fetch-transaction on it (remember to clear the contents of the Transcript window):
+
+  (fetch-transaction "b6f6991d03df0e2e04dafffcd6bc418aac66049e2cd74b80f14ac86db1e3f0da")
+
+If all went well, you will see the JSON string corresponding to this transaction in the Transcript window:
+
+<screenshot of Transcript window with JSON output of transaction>
+
+And that brings us to the end of this tutorial. Feel free to email me at rajesh.jayaprakash@gmail.com with comments, questions, or suggestions. I am also open to suggestions for future pLisp tutorial topics.
+
+Happy hacking!
