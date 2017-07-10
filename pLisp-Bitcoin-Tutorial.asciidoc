@@ -43,7 +43,7 @@ We will create a package called 'bitcoin-example' to store the pLisp objects cre
 
 An alternate way to create the package is to invoke the System Browser from the Transcript window and use the 'Create Package' toolbar button in the System Browser. Feel free to use either of these methods.
 
-After the successful creation of the packge, navigate to the package using the in-package command:
+After the successful creation of the package, navigate to the package using the in-package command:
 
   (in-package "bitcoin-example")
 
