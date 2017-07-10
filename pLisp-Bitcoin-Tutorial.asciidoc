@@ -75,7 +75,7 @@ We are now ready with the plumbing needed to code our Bitcoin interface.
 The pLisp Interface to Bitcoin
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The pLisp interface to Bitcoin will consist of a single function, fetch-transaction. This function will take a hashed Bitcoin transaction as input, and return the details of the transaction in JSON format by using the API for a single transaction (`https://blockchain.info/rawtx/$tx_hash`).
+The pLisp interface to Bitcoin will consist of a single function, `fetch-transaction`. This function will take a hashed Bitcoin transaction as input, and return the details of the transaction in JSON format by using the API for a single transaction (`https://blockchain.info/rawtx/$tx_hash`).
 
 Enter the following code in the Workspace window (ensure that you're in the newly-created bitcoin-example package):
 
