@@ -89,11 +89,11 @@ You can test that this macro works as intended by using the pLisp primitive `exp
 You will see this emit the following output in the Transcript Window (formatted here for clarity):
 
   (PROGN (TRY (CAR (QUOTE (1 2 3))) 
-    (CATCH (E) 
-      (PROGN (FORMAT NIL "Test case #%d failed" 1) 
-             (NEWLINE NIL) 
-             (INCF FAILED-CASES))) NIL) 
-             (INCF PASSED-CASES))
+              (CATCH (E) 
+              (PROGN (FORMAT NIL "Test case #%d failed" 1) 
+                     (NEWLINE NIL) 
+                     (INCF FAILED-CASES))) NIL) 
+                     (INCF PASSED-CASES))))
 
 Testing Conditions
 ~~~~~~~~~~~~~~~~~~
@@ -116,3 +116,51 @@ Finally, for the scenario where the to-be-tested code throws an exception which 
             (if (eq (car e) ,excp)
                 (incf passed-cases)
               (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases)))) nil))
+
+The Test Cases
+~~~~~~~~~~~~~~
+As mentioned above, we will use the `car` primitive and write three test passing cases for it. Each of them would be in the form of a separate function:
+
+  (defun test-car-1 ()
+    (test-exception 1 (car 1) 'not-a-cons))
+
+  (defun test-car-2 ()
+    (let ((x (car '(1 2 3))))
+      (test-condition 2 (eq x 1))))
+
+  (defun test-car-3 ()
+    (let ((x (car nil)))
+      (test-condition 3 (null x))))
+
+We will also write a test case demonstrating a failed scenario, where we expect `car` to throw an exception `exception` when it is passed a non-list object:
+
+  (defun test-car-4 ()
+    (test-exception 4 (car 1) 'exception))
+
+Putting It All Together
+~~~~~~~~~~~~~~~~~~~~~~~
+To keep things more flexible, we will create a list of the test cases, and execute them by calling a function that iterates through the list and invoke the list's constituent functions one by one. The advantage of doing things this way is that addition of new test cases in the future can be insulated from the code that executes the test cases.
+
+  (define test-cases (list test-car-1 test-car-2 test-car-3 test-car-4))
+
+  (defun execute-test-cases (lst)
+    (set passed-cases 0)
+    (set failed-cases 0)
+
+    (dolist (x lst)
+      (apply x))
+
+    (format nil 
+            "%d of %d test cases passed (%.2f%%)" 
+            passed-cases 
+            (+ passed-cases failed-cases) 
+            (/ (* 100.0 passed-cases) (* 1.0 (+ passed-cases failed-cases))))
+
+    (if (not (eq failed-cases 0))
+        (format nil "ATTENTION! Some unit test cases have failed.")))
+
+Note the use of the `dolist` (for iterating through a list) and the `apply` (for invoking a function with an argument list) primitives. We pass `nil` to `apply` because the parameters for each test case have already been baked into the respective test-car-* functions. We also reset the `passed-cases` and `failed-cases` to start with a clean slate.
+
+We are now ready to test the venerable `car`:
+
+ (execute-test-cases test-cases)
