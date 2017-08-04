@@ -1,0 +1,44 @@
+Introduction
+~~~~~~~~~~~~
+This tutorial walks you through developing a basic unit testing framework using pLisp. The objective is to demonstrate how to use the different pLisp features like packages, exception-handling, and the pLisp UI elements, rather than to build a full-featured unit-testing framework.
+
+It is assumed that you have successfully installed pLisp. Please refer to the https://github.com/shikantaza/pLisp/wiki/FAQ[installation] section in the pLisp Wiki or to the https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[pLisp user manual] (also available in the distribution set) if you have not done so.
+
+Unit Testing Framework
+~~~~~~~~~~~~~~~~~~~~~~
+The primary objective of a unit testing framework is to provide an automated and easy-to-use mechanism to test your code. The benefits of unit testing are pretty well-known, so I will not repeat them here.
+
+The framework should execute the user-written function or method, passing it the necessary arguments, and, based on the results of the execution, classify the execution result as a passed or a failed test case. It should take care of administrative stuff like setting up the environment required to execute the test case and cleaning up afterwards. Finally, it should report aggregate statistics like how many test cases passed/failed.
+
+Putting Together the Unit Testing Infrastructure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+First things first. We will create a separate package to store the objects belonging to the unit testing framework. This is helpful because the framework will be reusable across multiple projects and it makes sense to have a repository for it.
+
+Invoke pLisp, either from the command line, or from the file explorer/manager of your choice. You will be presented with the Transcript window as shown (note: if you are invoking pLisp using a pre-existing image, your results may be different, depending on what was saved to that image):
+
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_bitcoin/transcript.png[Transcript]
+
+Now open the Workspace window either by clicking on the Workspace icon in the toolbar, or by pressing F7. The Workspace should appear as indicated:
+
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_bitcoin/workspace.png[Workspace]
+
+Click on the broom icon in the Workspace window to clear its contents. You are now ready to type stuff into the window.
+
+We will create a package called 'unit-testing-example' to store the pLisp objects created in this example. You can do this by typing the following code in the Workspace and executing it either by pressing Control+Enter or by selecting the text and clicking on the Evaluate button on the toolbar:
+
+  (create-package "unit-testing-example")
+
+An alternate way to create the package is to invoke the System Browser from the Transcript window and use the 'Create Package' toolbar button in the System Browser. Feel free to use either of these methods.
+
+After the successful creation of the package, navigate to the package using the `in-package` command:
+
+  (in-package "unit-testing-example")
+
+You will notice that the title of the Workspace window now reflects the fact that we are in the `unit-testing-example` package.
+
+<screenshot with package name>
+
+We will now create objects in this package to track the number of passed and failed test cases. To do this, type the following expressions in the Workspace:
+
+  (define passed-cases 0)
+  (define failed-cases 0)
