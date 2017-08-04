@@ -92,7 +92,7 @@ You can test that this macro works as intended by using the pLisp primitive `exp
 
   (expand-macro '(test-happy-case 1 (car '(1 2 3))))
 
-You will see this emit the following output in the Transcript Window (formatted here for clarity):
+You will see this emit the following output in the Transcript window (formatted here for clarity):
 
   (PROGN (TRY (CAR (QUOTE (1 2 3))) 
               (CATCH (E) 
