@@ -57,10 +57,10 @@ As a matter of fact, this is the only exception of interest in this case; while 
 
 We will write four test cases for unit testing `car`:
 
+. Invoking it with a non-list argument and expecting (incorrectly) that an `exception` exception will be thrown
+. Invoking it with a non-list argument and expecting (correctly) that a `not-a-cons` exception will be thrown
 . Invoking it with a non-empty list as its argument
 . Invoking it with an empty list as its argument
-. Invoking it with a non-list argument and expecting (correctly) that a `not-a-cons` exception will be thrown
-. Invoking it with a non-list argument and expecting (incorrectly) that an `exception` exception will be thrown
 
 Identifying Test Cases
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -127,19 +127,21 @@ The Test Cases
 ~~~~~~~~~~~~~~
 As mentioned above, we will use the `car` primitive and write four test cases for it. Each of them would be in the form of a separate function:
 
+
   (defun test-car-1 ()
-    (test-exception 1 (car 1) 'not-a-cons))
+    (test-exception 1 (car 1) 'exception))
 
   (defun test-car-2 ()
-    (let ((x (car '(1 2 3))))
-      (test-condition 2 (eq x 1))))
+    (let ((x (car nil)))
+      (test-condition 2 (null x))))
 
   (defun test-car-3 ()
-    (let ((x (car nil)))
-      (test-condition 3 (null x))))
+    (test-exception 3 (car 1) 'not-a-cons))
 
   (defun test-car-4 ()
-    (test-exception 4 (car 1) 'exception))
+    (let ((x (car '(1 2 3))))
+      (test-condition 4 (eq x 1))))
+
 
 Putting It All Together
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -147,10 +149,10 @@ To keep things more flexible, we will create a list of the test cases, and execu
 
   (define test-cases (list test-car-1 test-car-2 test-car-3 test-car-4))
 
-  (defun execute-test-cases (lst)
+  (defun execute-test-cases ()
     (set passed-cases 0)
     (set failed-cases 0)
-    (dolist (x lst)
+    (dolist (x test-cases)
       (apply x nil))
     (format nil 
             "%d of %d test cases passed (%.2f%%)" 
@@ -164,4 +166,4 @@ Note the use of the `dolist` (for iterating through a list) and the `apply` (for
 
 We are now ready to test the venerable `car`:
 
- (execute-test-cases test-cases)
+ (execute-test-cases)
