@@ -79,3 +79,18 @@ This functionality should be put in a separate function since it is generic (the
                  (catch (e)
                    (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases))) nil)
             (incf passed-cases)))
+
+Note the use of pLisp primitives `progn` (to chain expressions together), `format` (for formatted printing similar to `printf` in C), `newline` (to print a newline) and `incf` (to increment a number).
+
+You can test that this macro works as intended by using the pLisp primitive 'expand-macro`:
+
+  (expand-macro '(test-happy-case 1 (car '(1 2 3))))
+
+You will see this emit the following output in the Transcript Window (formatted here for clarity):
+
+  (PROGN (TRY (CAR (QUOTE (1 2 3))) 
+    (CATCH (E) 
+      (PROGN (FORMAT NIL "Test case #%d failed" 1) 
+             (NEWLINE NIL) 
+             (INCF FAILED-CASES))) NIL) 
+             (INCF PASSED-CASES))
