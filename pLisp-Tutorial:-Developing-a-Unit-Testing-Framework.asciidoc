@@ -151,7 +151,7 @@ To keep things more flexible, we will create a list of the test cases, and execu
     (set passed-cases 0)
     (set failed-cases 0)
     (dolist (x lst)
-      (apply x))
+      (apply x nil))
     (format nil 
             "%d of %d test cases passed (%.2f%%)" 
             passed-cases 
