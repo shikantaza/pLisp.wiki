@@ -96,10 +96,10 @@ You will see this emit the following output in the Transcript Window (formatted 
 
   (PROGN (TRY (CAR (QUOTE (1 2 3))) 
               (CATCH (E) 
-              (PROGN (FORMAT NIL "Test case #%d failed" 1) 
-                     (NEWLINE NIL) 
-                     (INCF FAILED-CASES))) NIL) 
-                     (INCF PASSED-CASES))))
+                (PROGN (FORMAT NIL "Test case #%d failed" 1) 
+                       (NEWLINE NIL) 
+                       (INCF FAILED-CASES))) NIL) 
+                       (INCF PASSED-CASES))))
 
 Testing Conditions
 ~~~~~~~~~~~~~~~~~~
