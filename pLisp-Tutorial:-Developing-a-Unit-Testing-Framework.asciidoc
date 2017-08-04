@@ -132,11 +132,11 @@ As mentioned above, we will use the `car` primitive and write four test cases fo
     (test-exception 1 (car 1) 'exception))
 
   (defun test-car-2 ()
-    (let ((x (car nil)))
-      (test-condition 2 (null x))))
+    (test-exception 2 (car 1) 'not-a-cons))
 
   (defun test-car-3 ()
-    (test-exception 3 (car 1) 'not-a-cons))
+    (let ((x (car nil)))
+      (test-condition 3 (null x))))
 
   (defun test-car-4 ()
     (let ((x (car '(1 2 3))))
