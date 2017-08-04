@@ -59,8 +59,8 @@ We will write four test cases for unit testing `car`:
 
 . Invoking it with a non-list argument and expecting (incorrectly) that an `exception` exception will be thrown
 . Invoking it with a non-list argument and expecting (correctly) that a `not-a-cons` exception will be thrown
-. Invoking it with a non-empty list as its argument
 . Invoking it with an empty list as its argument
+. Invoking it with a non-empty list as its argument
 
 Identifying Test Cases
 ~~~~~~~~~~~~~~~~~~~~~~
