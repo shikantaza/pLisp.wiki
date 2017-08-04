@@ -55,7 +55,11 @@ If you invoke `car` on a non-list argument, you will receive an exception called
 
 As a matter of fact, this is the only exception of interest in this case; while there is one more exception called `compile-error` that is thrown if `car` is invoked without any arguments, we will ignore exception this in this tutorial.
 
-We will write three test cases for unit testing `car`: one with a non-empty list as its argument, a second with an empty list as its argument, and a third with an argument that is not a list at all.
+We will write four test cases for unit testing `car`: 
+. Invoking it with a non-empty list as its argument
+. Invoking it with an empty list as its argument
+. Invoking it with a non-list argument and expecting (correctly) that a `not-a-cons` exception will be thrown
+. Invoking it with a non-list argument and expecting (incorrectly) that an `exception` exception will be thrown
 
 Identifying Test Cases
 ~~~~~~~~~~~~~~~~~~~~~~
