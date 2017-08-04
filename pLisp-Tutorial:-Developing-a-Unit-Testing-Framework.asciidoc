@@ -82,7 +82,7 @@ This functionality should be put in a separate function since it is generic (the
 
 Note the use of pLisp primitives `progn` (to chain expressions together), `format` (for formatted printing similar to `printf` in C), `newline` (to print a newline) and `incf` (to increment a number).
 
-You can test that this macro works as intended by using the pLisp primitive 'expand-macro`:
+You can test that this macro works as intended by using the pLisp primitive `expand-macro`:
 
   (expand-macro '(test-happy-case 1 (car '(1 2 3))))
 
@@ -94,3 +94,25 @@ You will see this emit the following output in the Transcript Window (formatted 
              (NEWLINE NIL) 
              (INCF FAILED-CASES))) NIL) 
              (INCF PASSED-CASES))
+
+Testing Conditions
+~~~~~~~~~~~~~~~~~~
+Sometimes you would like to invoke an expression, and test that the result matches an expected value. The `test-condition` macro is used for this:
+
+  (defmacro test-condition (id condition)
+    `(try (if ,condition 
+              (incf passed-cases)
+            (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases)))
+          (catch (e)
+            (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases))) nil))
+
+Testing Exceptions
+~~~~~~~~~~~~~~~~~~
+Finally, for the scenario where the to-be-tested code throws an exception which you are expecting and would like to catch, there is the `test-exception` macro:
+
+  (defmacro test-exception (id body excp)
+    `(try ,body
+          (catch (e)
+            (if (eq (car e) ,excp)
+                (incf passed-cases)
+              (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases)))) nil))
