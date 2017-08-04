@@ -152,16 +152,16 @@ To keep things more flexible, we will create a list of the test cases, and execu
   (defun execute-test-cases (lst)
     (set passed-cases 0)
     (set failed-cases 0)
-
+  
     (dolist (x lst)
       (apply x))
-
+  
     (format nil 
             "%d of %d test cases passed (%.2f%%)" 
             passed-cases 
             (+ passed-cases failed-cases) 
             (/ (* 100.0 passed-cases) (* 1.0 (+ passed-cases failed-cases))))
-
+  
     (if (not (eq failed-cases 0))
         (format nil "ATTENTION! Some unit test cases have failed.")))
 
