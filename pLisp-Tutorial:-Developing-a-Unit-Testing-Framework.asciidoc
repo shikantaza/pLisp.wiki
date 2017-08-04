@@ -55,7 +55,8 @@ If you invoke `car` on a non-list argument, you will receive an exception called
 
 As a matter of fact, this is the only exception of interest in this case; while there is one more exception called `compile-error` that is thrown if `car` is invoked without any arguments, we will ignore exception this in this tutorial.
 
-We will write four test cases for unit testing `car`: 
+We will write four test cases for unit testing `car`:
+
 . Invoking it with a non-empty list as its argument
 . Invoking it with an empty list as its argument
 . Invoking it with a non-list argument and expecting (correctly) that a `not-a-cons` exception will be thrown
@@ -72,6 +73,7 @@ Happy Test Cases
 Happy test cases are those which are successful, i.e. the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking pLisp with a (possibly) empty list.
 
 The code in the framework that test happy cases should do the following:
+
 . Wrap the to-be-tested code in a try/catch block
 . If the code results in no exception, increment the `passed-cases` object (which we defined earlier)
 . If some exception is thrown, report that the test case failed (here's where the test case identifier comes in handy) and increment the `failed-cases` object (also defined earlier)
