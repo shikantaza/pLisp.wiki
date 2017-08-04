@@ -12,7 +12,7 @@ The framework should execute the user-written function or method, passing it the
 
 Putting Together the Unit Testing Infrastructure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-First things first. We will create a separate package to store the objects belonging to the unit testing framework. This is helpful because the framework will be reusable across multiple projects and it makes sense to have a repository for it.
+First things first. We will create a separate package to store the objects belonging to this tutorial.
 
 Invoke pLisp, either from the command line, or from the file explorer/manager of your choice. You will be presented with the Transcript window as shown (note: if you are invoking pLisp using a pre-existing image, your results may be different, depending on what was saved to that image):
 
