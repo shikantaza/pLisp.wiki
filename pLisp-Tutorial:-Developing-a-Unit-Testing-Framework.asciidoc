@@ -61,7 +61,7 @@ We will write four test cases for unit testing `car`:
 
 Identifying Test Cases
 ~~~~~~~~~~~~~~~~~~~~~~
-When using a unit testing framework, it is helpful to tag test cases with unique identifiers so that when we we are told, say, that three test cases have failed out of a total of 20, the framework also identifies the three test cases so that we can direct our attention to the appropriate place in our code which corresponds to these three test cases.
+When using a unit testing framework, it is helpful to tag test cases with unique identifiers so that when we we are told, say, that three test cases have failed out of a total of 20, the framework also identifies the three test cases so that we can direct our attention to the appropriate place(s) in our code.
 
 Since pLisp is dynamically typed, you can use either numbers or strings as test case identifiers (you can even mix and match, if you are so inclined).
 
