@@ -67,7 +67,7 @@ Since pLisp is dynamically typed, you can use either numbers or strings as test 
 
 Happy Test Cases
 ~~~~~~~~~~~~~~~~
-Happy test cases are those which are successful, i.e. the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking `car` with a (possibly) empty list.
+Happy test cases are those for which the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking `car` with a (possibly) empty list.
 
 The code in the framework that test happy cases should do the following:
 
