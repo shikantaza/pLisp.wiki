@@ -1,1 +1,3 @@
 link:../wiki/pLisp-Bitcoin-Tutorial[pLisp Bitcoin Tutorial]
+
+link:../wiki/pLisp-Tutorial:-Developing-a-Unit-Testing-Framework[Developing a Unit Testing Framework in pLisp]
