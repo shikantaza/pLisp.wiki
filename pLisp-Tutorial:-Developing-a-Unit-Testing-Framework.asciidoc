@@ -1,6 +1,6 @@
 Introduction
 ~~~~~~~~~~~~
-This tutorial walks you through developing a basic unit testing framework using pLisp. The objective is to demonstrate how to use the different pLisp features like packages, exception-handling, and the pLisp UI elements, rather than to build a full-featured unit testing framework.
+This tutorial walks you through developing a basic unit testing framework using pLisp. The objective is to demonstrate how to use the different pLisp features like macros, packages and exception-handling, rather than to build a full-featured unit testing framework.
 
 It is assumed that you have successfully installed pLisp. Please refer to the https://github.com/shikantaza/pLisp/wiki/FAQ[installation] section in the pLisp Wiki or to the https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[pLisp user manual] (also available in the distribution set) if you have not done so.
 
@@ -45,7 +45,7 @@ We will now create objects in this package to track the number of passed and fai
 
 These objects will be updated whenever a test cases passes or fails, as the case may be.
 
-Code to be tested
+Code To Be Tested
 ~~~~~~~~~~~~~~~~~
 To keep things simple, we will use the unit testing framework on the pLisp primitive `car`, which returns the first element of a list:
 
@@ -101,8 +101,9 @@ You will see this emit the following output in the Transcript window (formatted 
               (CATCH (E) 
                 (PROGN (FORMAT NIL "Test case #%d failed" 1) 
                        (NEWLINE NIL) 
-                       (INCF FAILED-CASES))) NIL) 
-                       (INCF PASSED-CASES))))
+                       (INCF FAILED-CASES))) 
+                       NIL) 
+         (INCF PASSED-CASES))))
 
 Testing Conditions
 ~~~~~~~~~~~~~~~~~~
@@ -115,7 +116,10 @@ Sometimes you would like to invoke an expression, and test that the result match
                    (newline nil) 
                    (incf failed-cases)))
           (catch (e)
-            (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases))) nil))
+            (progn (format nil "Test case #%d failed" ,id) 
+                   (newline nil) 
+                   (incf failed-cases))) 
+          nil))
 
 Testing Exceptions
 ~~~~~~~~~~~~~~~~~~
