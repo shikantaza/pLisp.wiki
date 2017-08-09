@@ -70,7 +70,7 @@ Since pLisp is dynamically typed, you can use either numbers or strings as test 
 
 Happy Test Cases
 ~~~~~~~~~~~~~~~~
-Happy test cases are those which are successful, i.e. the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking pLisp with a (possibly) empty list.
+Happy test cases are those which are successful, i.e. the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking `car` with a (possibly) empty list.
 
 The code in the framework that test happy cases should do the following:
 
@@ -83,10 +83,13 @@ This functionality should be put in a separate function since it is generic (the
   (defmacro test-happy-case (id body)
     `(progn (try ,body
                  (catch (e)
-                   (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases))) nil)
+                   (progn (format nil "Test case #%d failed" ,id) 
+                          (newline nil) 
+                          (incf failed-cases))) 
+                 nil)
             (incf passed-cases)))
 
-Note the use of pLisp primitives `progn` (to chain expressions together), `format` (for formatted printing similar to `printf` in C), `newline` (to print a newline) and `incf` (to increment a number).
+Note the use of pLisp primitives `progn` (to chain expressions together), `format` (for formatted printing similar to `printf` in C), `newline` (to print a newline) and `incf` (to increment a number). Also note that we are not inspecting the results of the code execution here, only confirming that the code executes successfully. One possible use of this type of testing might be for code with side effects (e.g., creation of a file, writing to the console, etc.)
 
 You can test that this macro works as intended by using the pLisp primitive `expand-macro`:
 
@@ -108,7 +111,9 @@ Sometimes you would like to invoke an expression, and test that the result match
   (defmacro test-condition (id condition)
     `(try (if ,condition 
               (incf passed-cases)
-            (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases)))
+            (progn (format nil "Test case #%d failed" ,id) 
+                   (newline nil) 
+                   (incf failed-cases)))
           (catch (e)
             (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases))) nil))
 
@@ -117,11 +122,19 @@ Testing Exceptions
 Finally, for the scenario where the to-be-tested code throws an exception which you are expecting and would like to catch, there is the `test-exception` macro:
 
   (defmacro test-exception (id body excp)
-    `(try ,body
+    `(try (progn ,body
+                 (format nil "Test case #%d failed" ,id) 
+                 (newline nil) 
+                 (incf failed-cases))
           (catch (e)
             (if (eq (car e) ,excp)
                 (incf passed-cases)
-              (progn (format nil "Test case #%d failed" ,id) (newline nil) (incf failed-cases)))) nil))
+              (progn (format nil "Test case #%d failed" ,id) 
+                     (newline nil) 
+                     (incf failed-cases)))) 
+          nil))
+
+Note the incrementing of the failed cases count if no exceptions are thrown. We were expecting an exception, after all, and successful execution would constitute a failed test case for us.
 
 The Test Cases
 ~~~~~~~~~~~~~~
@@ -153,7 +166,7 @@ To keep things more flexible, we will create a list of the test cases, and execu
     (set passed-cases 0)
     (set failed-cases 0)
     (dolist (x test-cases)
-      (apply x nil))
+      (x))
     (format nil 
             "%d of %d test cases passed (%.2f%%)" 
             passed-cases 
@@ -162,8 +175,8 @@ To keep things more flexible, we will create a list of the test cases, and execu
     (if (not (eq failed-cases 0))
         (format nil "ATTENTION! Some unit test cases have failed.")))
 
-Note the use of the `dolist` (for iterating through a list) and the `apply` (for invoking a function with an argument list) primitives. We pass `nil` to `apply` because the parameters for each test case have already been baked into the respective test-car-* functions. We also reset the `passed-cases` and `failed-cases` to start with a clean slate.
+Note the use of the `dolist` (for iterating through a list). Also note that we reset the `passed-cases` and `failed-cases` to start with a clean slate.
 
-We are now ready to test the venerable `car`:
+We are now ready to test the venerable `car` (you may want to clear the contents of the Transcript window using the broom icon first):
 
  (execute-test-cases)
