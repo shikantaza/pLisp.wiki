@@ -16,11 +16,11 @@ First things first. We will create a separate package to store the objects belon
 
 Invoke pLisp, either from the command line, or from the file explorer/manager of your choice. You will be presented with the Transcript window as shown (note: if you are invoking pLisp using a pre-existing image, your results may be different, depending on what was saved to that image):
 
-image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_bitcoin/transcript.png[Transcript]
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/transcript.png[Transcript]
 
 Now open the Workspace window either by clicking on the Workspace icon in the toolbar, or by pressing F7. The Workspace should appear as indicated:
 
-image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_bitcoin/workspace.png[Workspace]
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/workspace.png[Workspace]
 
 Click on the broom icon in the Workspace window to clear its contents. You are now ready to type stuff into the window.
 
@@ -36,7 +36,7 @@ After the successful creation of the package, navigate to the package using the 
 
 You will notice that the title of the Workspace window now reflects the fact that we are in the `unit-testing-example` package.
 
-<screenshot with package name>
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/workspace_pkg_title.png[Workspace]
 
 We will now create objects in this package to track the number of passed and failed test cases. To do this, type and evaluate the following expressions in the Workspace:
 
@@ -180,3 +180,9 @@ Note the use of the `dolist` (for iterating through a list). Also note that we r
 We are now ready to test the venerable `car` (you may want to clear the contents of the Transcript window using the broom icon first):
 
  (execute-test-cases)
+
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/transcript_output.png[Transcript Output]
+
+And that brings us to the end of this tutorial. Feel free to email me at rajesh.jayaprakash@gmail.com with comments, questions, or suggestions. I am also open to suggestions for future pLisp tutorial topics.
+
+Happy hacking!
