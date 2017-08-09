@@ -50,7 +50,7 @@ To keep things simple, we will use the unit testing framework on the pLisp primi
 
 If you invoke `car` on a non-list argument, you will receive an exception called `not-a-cons`, indicating that the passed argument was not a `CONS` object.
 
-As a matter of fact, this is the only exception of interest in this case; while there is one more exception called `compile-error` that is thrown if `car` is invoked without any arguments, we will ignore exception this in this tutorial.
+As a matter of fact, this is the only exception of interest in this case; while there is one more exception called `compile-error` that is thrown if `car` is invoked without any arguments, we will ignore this exception in this tutorial.
 
 We will write four test cases for unit testing `car`:
 
