@@ -61,21 +61,21 @@ We will write four test cases for unit testing `car`:
 
 Identifying Test Cases
 ~~~~~~~~~~~~~~~~~~~~~~
-When using a unit testing framework, it is helpful to tag test cases with unique identifiers so that when we we are told, say, that three test cases have failed out of a total of 20, the framework also identifies the three test cases so that we can direct our attention to the appropriate place(s) in our code.
+When using a unit testing framework, it is helpful to tag test cases with unique identifiers so that when we are told, say, that three test cases have failed out of a total of 20, the framework also identifies the three test cases so that we can direct our attention to the appropriate place(s) in our code.
 
 Since pLisp is dynamically typed, you can use either numbers or strings as test case identifiers (you can even mix and match, if you are so inclined).
 
 Happy Test Cases
 ~~~~~~~~~~~~~~~~
-Happy test cases are those for which the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking `car` with a (possibly) empty list.
+Happy test cases are those for which the execution of the corresponding function went through as intended, without any nasty errors or exceptions. In our example, this would correspond to invoking `car` with a (possibly empty) list.
 
-The code in the framework that test happy cases should do the following:
+The code in the framework that tests happy cases should do the following:
 
 . Wrap the to-be-tested code in a try/catch block
 . If the code results in no exception, increment the `passed-cases` object (which we defined earlier)
 . If some exception is thrown, report that the test case failed (here's where the test case identifier comes in handy) and increment the `failed-cases` object (also defined earlier)
 
-This functionality should be put in a separate function since it is generic (the code to be executed will be passed as an argument), but we cannot do so because when this function is invoked, its argument (i.e. the expression to be executed) would already have been executed -- which is not what we want. Therefore, we codify the functionality as a macro:
+This functionality should be put in a separate function since it is generic (the code to be executed will be passed as an argument), but we cannot do so because when this function is invoked, its argument (i.e., the expression to be executed) would already have been executed -- which is not what we want. Therefore, we codify the functionality as a macro:
 
   (defmacro test-happy-case (id body)
     `(progn (try ,body
@@ -159,7 +159,7 @@ As mentioned above, we will use the `car` primitive and write four test cases fo
 
 Putting It All Together
 ~~~~~~~~~~~~~~~~~~~~~~~
-To keep things more flexible, we will create a list of the test cases, and execute them by calling a function that iterates through the list and invoke the list's constituent functions one by one. The advantage of doing things this way is that addition of new test cases in the future can be insulated from the code that executes the test cases.
+To keep things more flexible, we will create a list of the test cases, and execute them by calling a function that iterates through the list and invokes the list's constituent functions one by one. The advantage of doing things this way is that addition of new test cases in the future can be insulated from the code that executes the test cases.
 
   (define test-cases (list test-car-1 test-car-2 test-car-3 test-car-4))
 
@@ -176,7 +176,7 @@ To keep things more flexible, we will create a list of the test cases, and execu
     (if (not (eq failed-cases 0))
         (format nil "ATTENTION! Some unit test cases have failed.")))
 
-Note the use of the `dolist` (for iterating through a list). Also note that we reset `passed-cases` and `failed-cases` to start with a clean slate.
+Note the use of `dolist` (for iterating through a list). Also note that we reset `passed-cases` and `failed-cases` to start with a clean slate.
 
 We are now ready to test the venerable `car` (you may want to clear the contents of the Transcript window using the broom icon first):
 
