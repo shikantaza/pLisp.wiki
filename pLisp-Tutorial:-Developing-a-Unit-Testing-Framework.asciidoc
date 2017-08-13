@@ -75,7 +75,7 @@ The code in the framework that tests happy cases should do the following:
 . If the code results in no exception, increment the `passed-cases` object (which we defined earlier)
 . If some exception is thrown, report that the test case failed (here's where the test case identifier comes in handy) and increment the `failed-cases` object (also defined earlier)
 
-This functionality should be put in a separate function since it is generic (the code to be executed will be passed as an argument), but we cannot do so because when this function is invoked, its argument (i.e., the expression to be executed) would already have been executed -- which is not what we want. Therefore, we codify the functionality as a macro:
+This functionality should be put in a separate function since it is generic (the code to be executed will be passed as an argument), but we cannot do so because when this function is invoked, its argument (i.e., the expression to be evaluated) would already have been evaluated -- which is not what we want. Therefore, we codify the functionality as a macro:
 
   (defmacro test-happy-case (id body)
     `(progn (try ,body
@@ -183,6 +183,9 @@ We are now ready to test the venerable `car` (you may want to clear the contents
  (execute-test-cases)
 
 image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/transcript_output.png[Transcript Output]
+
+As expected, test case #1 (where we were expecting an incorrect type of exception to be thrown) fails, while the other test cases pass.
+
 And that brings us to the end of this tutorial. Feel free to email me at rajesh.jayaprakash@gmail.com with comments, questions, or suggestions. I am also open to suggestions for future pLisp tutorial topics.
 
 Happy hacking!
