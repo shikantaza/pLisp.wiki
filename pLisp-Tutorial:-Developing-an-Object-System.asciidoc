@@ -11,4 +11,4 @@ Organization of the Tutorial
 We proceed through this tutorial in an incremental manner, i.e., we start with a minimally functional object system (with just slots to store member data) and successively build on it until we end up with a more-or-less full-featured system that includes getters and setters, constructors, class initializers and inheritance. Each successive iteration can be executed and tested in stand-alone mode to make it easier to follow and experiment with.
 
 What is an object?
-------------------
+~~~~~~~~~~~~~~~~~~
