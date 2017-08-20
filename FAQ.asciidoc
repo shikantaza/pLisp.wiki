@@ -84,7 +84,7 @@ I am working on an OS X bundle for pLisp, till then we need to compile it from s
 How to Build pLisp from the Source?
 --------------------------------------
 Linux
-~~~~~
+-----
 You will need GCC and the make utility to install pLisp. In addition, the following dependencies need to be taken care of:
 
 * Flex and Bison
@@ -96,7 +96,7 @@ You will need GCC and the make utility to install pLisp. In addition, the follow
 All these packages can be installed using the package manager that comes with your distro.
 
 OS X
-~~~~
+----
 
 * Install pkg-config using link:http://brew.sh[Homebrew]
 
@@ -117,7 +117,7 @@ OS X
 Note: tcc on OS X throws up a lot of warnings when running pLisp. These warnings can be ignored. One option is to redirect them to /dev/null (plisp 2>/dev/null). I'm working on this.
 
 Windows
-~~~~~~~
+-------
 * Install link:www.msys2.org[MSYS2]
 
 * Install gcc, make, flex, bison, pkg-config, GTK3, GtkSourceView3 using the pacman utility from an MSYS2 shell:
