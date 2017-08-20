@@ -12,7 +12,7 @@
 
 <<how-do-i-install-plisp, How do I install pLisp?>>
 
-<<building-pLisp-from-the-source, Building pLisp from the Source>>
+<<how-to-build-pLisp-from-the-source, How to build pLisp from the source?>>
 
 <<how-do-i-report-bugs-and-other-issues, How do I report bugs and other issues?>>
 
