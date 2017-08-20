@@ -81,8 +81,8 @@ OS X
 -----
 I am working on an OS X bundle for pLisp, till then we need to compile it from source for OS X.
 
-Building pLisp from the Source
-------------------------------
+How to Build pLisp from the Source?
+--------------------------------------
 Linux
 ~~~~~
 You will need GCC and the make utility to install pLisp. In addition, the following dependencies need to be taken care of:
