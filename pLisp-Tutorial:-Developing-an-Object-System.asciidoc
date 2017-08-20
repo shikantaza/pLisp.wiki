@@ -1,3 +1,5 @@
+Note: This tutorial is under construction.
+
 Introduction
 ~~~~~~~~~~~~
 This tutorial walks you through developing an object system using pLisp. This tutorial differs from the other pLisp tutorials in that the focus here is on core language features rather than on the GUI elements and related pLisp features. In fact, this code presented here can be made to work in, say, Common Lisp with almost no changes.
