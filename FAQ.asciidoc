@@ -55,10 +55,10 @@ What about the license?
 -----------------------
 pLisp is licensed under GPL v3.
 
-How do I install pLisp?
------------------------
-Linux
------
+=How do I install pLisp?
+
+==Linux
+
 pLisp can be installed using the 'dpkg' command (sudo dpkg -i <plisp deb file>). The following dependencies need to be satisfied first (you can install these packages using the package manager of your choice):
 
   libgtk-3-0
