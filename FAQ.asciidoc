@@ -12,7 +12,7 @@
 
 <<how-do-i-install-plisp, How do I install pLisp?>>
 
-<<what-do-i-need-to-install-plisp, What do I need to install pLisp?>>
+<<building-pLisp-from-the-source, Building pLisp from the Source>>
 
 <<how-do-i-report-bugs-and-other-issues, How do I report bugs and other issues?>>
 
@@ -57,10 +57,32 @@ pLisp is licensed under GPL v3.
 
 How do I install pLisp?
 -----------------------
-pLisp is installed by the standard './configure', 'make' and 'sudo make install' commands in the directory where you downloaded/extracted the pLisp files.
+Linux
+-----
+pLisp can be installed using the 'dpkg' command (sudo dpkg -i <plisp deb file>). The following dependencies need to be satisfied first (you can install these packages using the package manager of your choice):
 
-What do I need to install pLisp?
---------------------------------
+  libgtk-3-0
+  libgtksourceview-3.0-0
+  libffi6
+  tcc
+
+Windows
+-------
+Simply unzip the downloaded zip file to a location of your choice. You will also need the GTK and GTKSourceView packages for Windows, which can be installed using MSY2 and pacman. For example (from an MSYS2 shell):
+
+  pacman -S mingw-w64-i686-gtk3
+  pacman -S mingw-w64-i686-gtksourceview3
+
+Before running pLisp, ensure that the PATH environment variable has been updated to reflect the location of the MSYS2 DLLs. For example:
+
+  set PATH=%path%;c:\msys32\mingw32\bin
+
+OS X
+-----
+I am working on an OS X bundle for pLisp, till then we need to compile it from source for OS X.
+
+Building pLisp from the Source
+------------------------------
 Linux
 ~~~~~
 You will need GCC and the make utility to install pLisp. In addition, the following dependencies need to be taken care of:
