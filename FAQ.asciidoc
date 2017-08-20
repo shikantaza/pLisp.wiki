@@ -18,13 +18,12 @@
 
 <<where-is-the-documentation, Where is the documentation?>>
 
-What is pLisp?
---------------
+== What is pLisp?
 
 pLisp is an integrated development environment for Lisp. While it aims to be a friendly Lisp development system for beginners, its feature-set is comprehensive enough to address the needs of a small-to-medium sized Lisp project.
 
-What features does pLisp support?
----------------------------------
+== What features does pLisp support?
+
 * Basic operators like CAR, CDR, and other language primitives
 * Other operators and utility functions written in pLisp itself
 * Exception handling in the form of '(try .. (catch ..) ..)'
@@ -37,27 +36,27 @@ What features does pLisp support?
 * Continuations
 * Graphical IDE with context-sensitive help, syntax colouring and autocomplete
 
-What dialect of Lisp is pLisp based on?
----------------------------------------
+== What dialect of Lisp is pLisp based on?
+
 pLisp is not based on any single Lisp dialect, but draws inspiration from Scheme. However, its macro system is based on Common Lisp (backquote, comma and comma-at).
 
-Why do we need yet another Lisp system?
----------------------------------------
+== Why do we need yet another Lisp system?
+
 pLisp started out as a hobby project, an implementation of an interpreter embodying the concepts in Paul Graham's "Roots of Lisp". As its feature-set kept growing, my dissatisfaction with existing Lisp development systems and my missing the beauty, power and elegance of Smalltalk environments in these systems prompted me to make pLisp more than just a command-line interpreter and add features like a system browser, workspace, and other good stuff.
 
 My current objective with pLisp is for it to serve as a) a friendly Lisp environment for beginners and b) an end-to-end demonstration of the construction of a Lisp-based programming language system from scratch (object system design, serialization, just-in-time compilation, exceptions/continuations, and so on). And also serve as my personal programming environment, of course.
 
-What platforms is pLisp available on?
--------------------------------------
+== What platforms is pLisp available on?
+
 pLisp is available for Linux, OS X and Windows (using MSYS2).
 
-What about the license?
------------------------
+== What about the license?
+
 pLisp is licensed under GPL v3.
 
-=How do I install pLisp?
+== How do I install pLisp?
 
-==Linux
+==== Linux
 
 pLisp can be installed using the 'dpkg' command (sudo dpkg -i <plisp deb file>). The following dependencies need to be satisfied first (you can install these packages using the package manager of your choice):
 
@@ -66,8 +65,8 @@ pLisp can be installed using the 'dpkg' command (sudo dpkg -i <plisp deb file>).
   libffi6
   tcc
 
-Windows
--------
+=== Windows
+
 Simply unzip the downloaded zip file to a location of your choice. You will also need the GTK and GTKSourceView packages for Windows, which can be installed using MSY2 and pacman. For example (from an MSYS2 shell):
 
   pacman -S mingw-w64-i686-gtk3
@@ -77,14 +76,14 @@ Before running pLisp, ensure that the PATH environment variable has been updated
 
   set PATH=%path%;c:\msys32\mingw32\bin
 
-OS X
------
+=== OS X
+
 I am working on an OS X bundle for pLisp, till then we need to compile it from source for OS X.
 
-How to build pLisp from the source?
------------------------------------
-Linux
------
+== How to build pLisp from the source?
+
+=== Linux
+
 You will need GCC and the make utility to install pLisp. In addition, the following dependencies need to be taken care of:
 
 * Flex and Bison
@@ -95,8 +94,8 @@ You will need GCC and the make utility to install pLisp. In addition, the follow
 
 All these packages can be installed using the package manager that comes with your distro.
 
-OS X
-----
+=== OS X
+
 
 * Install pkg-config using link:http://brew.sh[Homebrew]
 
@@ -116,8 +115,8 @@ OS X
 
 Note: tcc on OS X throws up a lot of warnings when running pLisp. These warnings can be ignored. One option is to redirect them to /dev/null (plisp 2>/dev/null). I'm working on this.
 
-Windows
--------
+=== Windows
+
 * Install link:www.msys2.org[MSYS2]
 
 * Install gcc, make, flex, bison, pkg-config, GTK3, GtkSourceView3 using the pacman utility from an MSYS2 shell:
@@ -130,10 +129,10 @@ Windows
 
 Note: pLisp can be installed on Cygwin; however, issues with compiling TCC on Cygwin make this quite cumbersome.
 
-How do I report bugs and other issues?
---------------------------------------
+== How do I report bugs and other issues?
+
 You can email me at rajesh dot jayaprakash at gmail dot com, or use the ‘Issues’ feature above.
 
-Where is the documentation?
----------------------------
+== Where is the documentation?
+
 Online help is available within pLisp, a link:https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[user manual] and a link:http://htmlpreview.github.com/?https://github.com/shikantaza/pLisp/blob/master/doc/help.html[language reference] document are also available. A tutorial (targeting beginners) is provided with the default image. I have link:http://shikantaza.blogspot.com/2013/04/building-lisp-interpreter-from-scratch.html[some blog posts] that talk about pLisp internals. I may expand these posts into a developers' manual in the future.
