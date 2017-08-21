@@ -195,9 +195,13 @@ Since this code is similar to that developed in Iteration 2 for instance objects
 
 Also, test this code:
 
-  (expand-macro '(create-class-2 (x y) (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+  (expand-macro '(create-class-2 (x y) (a b) 
+                                 (progn (set a 1) (set b 2)) 
+                                 ((sum () (+ a b)))))
 
-  (define cls2 (create-class-2 (x y) (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+  (define cls2 (create-class-2 (x y) (a b) 
+                               (progn (set a 1) (set b 2)) 
+                               ((sum () (+ a b)))))
 
   (send-message cls2 'get-x) ;returns nil
 
@@ -222,9 +226,15 @@ The only difference between `create-class-3` and `create-class-2` is the presenc
 
 What are you waiting for? Test this out!
 
-  (expand-macro '(create-class-3 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+  (expand-macro '(create-class-3 (x y) (a b) 
+                                 (progn (set x 100) (set y 200)) 
+                                 (progn (set a 1) (set b 2)) 
+                                 ((sum () (+ a b)))))
 
-  (define cls3 (create-class-3 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+  (define cls3 (create-class-3 (x y) (a b) 
+                               (progn (set x 100) (set y 200)) 
+                               (progn (set a 1) (set b 2)) 
+                               ((sum () (+ a b)))))
 
   (send-message cls3 'get-y) ;returns 200
 
@@ -248,9 +258,17 @@ Next, we add static methods to our class: note the `class-methods` parameter to 
                 
 Do I have to say the words?
 
-  (expand-macro '(create-class-4 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((prod () (* x y))) ((sum () (+ a b)))))
+  (expand-macro '(create-class-4 (x y) (a b) 
+                                 (progn (set x 100) (set y 200)) 
+                                 (progn (set a 1) (set b 2)) 
+                                 ((prod () (* x y))) 
+                                 ((sum () (+ a b)))))
 
-  (define cls4 (create-class-4 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((prod () (* x y))) ((sum () (+ a b)))))
+  (define cls4 (create-class-4 (x y) (a b) 
+                               (progn (set x 100) (set y 200)) 
+                               (progn (set a 1) (set b 2)) 
+                               ((prod () (* x y))) 
+                               ((sum () (+ a b)))))
 
   (send-message cls4 'prod) ;returns 20000
 
