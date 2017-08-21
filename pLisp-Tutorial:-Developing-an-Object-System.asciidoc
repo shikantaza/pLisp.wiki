@@ -339,7 +339,8 @@ Time to test things out.
   (define child-cls (create-class-5 sup-cls (b c) (y z) 
                                     (progn (set b 20) (set c 30)) 
                                     (progn (set y 2) (set z 3))
-                                    ((cm2 () (print "cm2"))) ((im2 () (print "im2")))))
+                                    ((cm2 () (print "cm2"))) 
+                                    ((im2 () (print "im2")))))
 
   (define obj6 (call-method sup-cls 'create-instance))
 
