@@ -310,7 +310,7 @@ Now that that's out of the way, time to look at object- and class creation:
            ,init-form
          ,(concat (list 'list) e2 e3 e4 (list (list 'cons (list 'quote 'get-parent) (list 'lambda () e5))))))))
 
-Let's look at this a bit closely. The first thing is that we pass one more parameter, the superclass. This superclass is used to create the parent object (referred to by the `gensym`ed symbol), by sending the `create-instance` message to the superclass. Note that a class may not have a superclass, so we must create the parent object only if the superclass exists. The rest of the structure of the object creation macro is similar to its earlier avatars. Also note that this macro is never called directly by the user, but only through the `create-instance` message on the class, so passing the superclass to the object creation macro is not really unkosher (for lack of a better word).
+Let's look at this a bit closely. The first thing is that we pass one more parameter, the superclass. This superclass is used to create the parent object (referred to by the symbol created using `gensym`), by sending the `create-instance` message to the superclass. Note that a class may not have a superclass, so we must create the parent object only if the superclass exists. The rest of the structure of the object creation macro is similar to its earlier avatars. Also note that this macro is never called directly by the user, but only through the `create-instance` message on the class, so passing the superclass to the object creation macro is not really unkosher (for lack of a better word).
 
 OK, what about class creation?
 
