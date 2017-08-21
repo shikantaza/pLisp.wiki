@@ -12,3 +12,327 @@ We proceed through this tutorial in an incremental manner, i.e., we start with a
 
 What is an object?
 ~~~~~~~~~~~~~~~~~~
+At its most basic, an object is a bundle of some state and some code that acts on this state. It does this state manipulation in response to messages it receives from its environment. Therefore it makes sense to represent an object in pLisp as below:
+
+  (let (<vars>)
+    <list of tagged lambda exps>)
+
+For example, a counter object can be constructed as:
+
+  (let ((v 0))
+    (list (cons 'get-value (lambda () v)))
+          (cons 'inc (lambda () (set v (+ v 1)))))
+
+Evaluating this expression creates closures using the two lambda expressions, which refer to the let binding variable 'v'. These closures are put into a list object after tagging them with symbols to enable easy access to them.
+
+Assuming that the above expression has been evaluated and its result assigned to a variable `inc-obj`, we can send messages to it:
+
+  (send-message inc-obj 'get-value) ;returns 0
+
+and
+
+  (send-message inc-obj 'inc) ; increments the variable v
+
+The implementation of `send-message` is pretty straightforward: loop through the list representing the object, extracting the method corresponding to the matching symbol name, and invoking that method with the passed parameters, if any (there are none in this particular case). We will do this just a bit later.
+
+Right now this object implementation is pretty crude, to say the least. We will fix this as we proceed further, using this template for all the objects (and, in fact, classes) that we create in this tutorial. 
+       
+Iteration 1: Generating objects with simple getters and setters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Our first attempt at building an object system will automate the process of object creation: given two variable names, our code will create the above let-closure encompassing these two variables. For example, given two variable `x` and `y`, the resultant object will look like this:
+
+  (let ((x)
+        (y))
+    (list (cons 'get-x (lambda () x))
+          (cons 'get-y (lambda () y))
+          (cons 'set-x (lambda (v) (set x v)))
+          (cons 'set-y (lambda (v) (set y v)))))
+
+Since we need to create code that, when executed, will create our objects for us, it is logical to implement our code as a macro. But before we do that, we need a couple of helper macros that build symbols like `get-x`, `get-y`, and so on on-the-fly for us:
+
+  (defmacro build-getter (sym)
+    `(symbol (concat-strings "get-" (symbol-name ,sym))))
+
+  (defmacro build-setter (sym)
+    `(symbol (concat-strings "set-" (symbol-name ,sym))))
+
+These helper macros convert the passed symbol to a string, attach the prefix 'get-' or 'set-' to it as applicable, and return a symbol whose string representation is the concatenation. You can test this out in the pLisp Workspace (note the use of pLisp primitives `symbol` and `symbol-name`; you can refer to the online help on these primitives by pressing F1).
+
+With these helpers in place, we can move on to the code for object creation:
+
+  (defmacro create-object-1 (x y)
+    `(let ((,x)
+           (,y))
+       (list (cons ',(build-getter x) (lambda () ,x))
+             (cons ',(build-setter x) (lambda (v) (set ,x v)))
+             (cons ',(build-getter y) (lambda () ,y))
+             (cons ',(build-setter y) (lambda (v) (set ,y v))))))
+
+You will note that the code is quite identical in structure to the manually written out example above.
+
+You can check that this macro generates the correct code by using the pLisp primitive `expand-macro`:
+
+  (expand-macro '(create-object-1 a b))
+
+We are now almost ready to test this code to ensure that it works as expected. But first we need to implement `send-message`:
+
+  (defun send-message (obj method-name &rest params)
+    (dolist (m obj)
+      (if (eq (car m) method-name)
+          (return-from send-message (apply (cdr m) params))))
+    (throw (exception 'method-does-not-exist (symbol-name method-name))))
+
+This function implements the sending of a message to an object: it iterates through the list representing the object and, if the symbol corresponding to the message name is found in the list, invokes the corresponding method with the given parameters. Note the use of the '&rest' keyword to enable us to pass variable numbers of parameters (since we need this code to work correctly for getters which need no arguments as well as for setters which need one argument). If the given method name is not found, `send-message` throws an exception.
+
+We can now create the object and test it:
+
+  (define an-object (create-object-1 a b))
+
+  (send-message an-object 'get-a) ; returns nil
+
+  (send-message an-object 'set-a 42)
+
+  (send-message an-object 'get-a) ;returns 42
+
+We are ready to move to the next level.
+
+Iteration 2: Generating objects with getters and setters for a list of member variables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The macro used for object creation in Interation 1 works only for exactly two member variables. While still useful, we would like to generalize it to handle a variable number of member variables, i.e., it should be generic enough to handle requests like `(create-object-1 x y z)` and `(create-object-1 a)`.
+
+I'll first put down the code for the macro, then dissect it line by line.
+
+(defmacro create-object-2 (&rest params)
+  (let ((e1 (map (lambda (x) (list x)) params))
+        (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) params))
+        (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) params)))
+    `(let ,e1
+       ,(concat (list 'list) e2 e3))))
+
+. Since we are want the code to be generic, the arguments to the macro are passed using the `&rest` keyword. Please refer to the online help if you're not sure how `&rest` works.
+. The first line of the let binding expression creates the form `((v1) (v2) ...)` where `v1`, `v2`, ... are the variables with which `create-object-2` is invoked.
+. The second line of the let binding creates getters, i.e., the form `((cons 'get-v1 (lambda () v1)) (cons 'get-v2 (lambda () v2)) ...)
+. The third line similaryly creates the setters
+. The backquoted form put everything together and builds the let closure itself
+
+You can confirm that this works as intended:
+
+  (define obj2 (create-object-2 a b))
+
+  (send-message obj2 'set-a 100)
+
+  (send-message obj2 'get-a) ; returns 100
+
+Iteration 3: Objects with initializers and additional (instance) methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Our next iteration is to add initializers and instance methods to our object. Initializers will bind our object's variables to initial values (either computed or constant), while instance methods will provide additional means to manipulate the object's state.
+
+  (defmacro create-object-3 (vars init-form methods)
+    (let ((e1 (map (lambda (x) (list x)) vars))
+          (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) vars))
+          (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) vars))
+          (e4 (map (lambda (x) (list 'cons (list 'quote (first x)) (list 'lambda (second x) (third x)))) methods)))
+      `(let ,e1
+         ,init-form
+         ,(concat (list 'list) e2 e3 e4))))
+
+This code differs from the one in the previous iteration in that there are two more parameters passed to it: `init-form` and `methods`. `init-form` is an expression that assigns values to the object variables, while `methods` is a list of lambda expressions. For example, consider this example:
+
+  (create-object-3 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b))))
+
+This creates an object with two member variables, `a` and `b`, initializes them to 1 and 2 respectively, and also creates an instance method called `sum` that returns the result of adding the values of the two member variables.
+
+The generated code contains additional let bindings to map the symbol name(s) to the instance methods, and also provisions for the invocation of the inititalization code (the `,init-form` in the penultimate line of the macro).
+
+You can test things out as usual:
+
+  (expand-macro '(create-object-3 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (define obj3 (create-object-3 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (send-message obj3 'sum) ; returns 3
+
+Iteration 4: Classes
+~~~~~~~~~~~~~~~~~~~~
+So far we have been dealing directly with objects, with object creation being performed by external macros like `create-object-1`, `create-object-2`, and so on. The problem with such an approach is the proliferation of such `create-object-*` macros: we would end up needing one such method for each type of object in our application. Moreover, there is no provision to incorporate behaviour common to all instances of objects (i.e., the so-called static or class variables and methods).
+
+To remedy this shortcoming, we will introduce classes in this iteration. This version of classes will be quite limited in fuctionality; the only thing we can do with a class object is to send it the message 'create-instance`, which surprise of surprises, creates an instance of that class.
+
+Astute readers may be wondering about the use of the term 'class object'; are classes also objects? Yes, they are:
+
+(defmacro create-class-1 (vars init-form methods)
+  `(list (cons 'create-instance (lambda () (create-object-3 ,vars ,init-form ,methods)))))
+
+A class created using the above macro is again a list object with a tagged lambda form, albeit with only one tag, viz., `create-instance`.
+
+This code is just a one-liner because all the heavy lifting has been delegated to the `create-object-3` macro developed in Iteration 3, and the class does not do much else.
+
+Feel free to test this code:
+
+  (expand-macro '(create-class-1 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (define cls1 (create-class-1 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (define obj3 (call-method cls1 'create-instance))
+
+  (call-method obj3 'sum) ;returns 3
+
+Iteration 5: Classes with class variables, getters and setters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Next, we will make our classes do something more than just create instances for us; we will adorn them with variables of their own (i.e., class variables), and the means to get and set those variables.
+
+As mentioned earlier, class objects are structurally similar to instance objects, so the code developed for generation of instance getters and setters can be used as-is for classes too:
+
+(defmacro create-class-2 (class-vars inst-vars init-form methods)
+  (let ((e1 (map (lambda (x) (list x)) class-vars))
+        (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) class-vars))
+        (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) class-vars))
+        (e4 (list (list 'cons (list 'quote 'create-instance) (list 'lambda nil (list 'create-object-3 inst-vars init-form methods)))))) 
+    `(let ,e1
+       ,(concat (list 'list) e2 e3 e4))))
+                
+Since this code is similar to that developed in Iteration 2 for instance objects, please refer back to Iteration 2 in case you are not sure how things work.
+
+Also, test this code:
+
+  (expand-macro '(create-class-2 (x y) (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (define cls2 (create-class-2 (x y) (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (send-message cls2 'get-x) ;returns nil
+
+  (define obj4 (call-method cls2 'create-instance))
+
+  (call-method obj4 'get-b) ;returns 2
+
+Iteration 6: Adding class initializers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In this iteration, we will add class initialization code to the class. Conceptually this is exactly the same as instance intialization:
+
+  (defmacro create-class-3 (class-vars inst-vars class-init-form inst-init-form methods)
+    (let ((e1 (map (lambda (x) (list x)) class-vars))
+          (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) class-vars))
+          (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) class-vars))
+          (e4 (list (list 'cons (list 'quote 'create-instance) (list 'lambda nil (list 'create-object-3 inst-vars inst-init-form methods)))))) 
+      `(let ,e1
+         ,class-init-form
+         ,(concat (list 'list) e2 e3 e4))))
+                
+The only difference between `create-class-3` and `create-class-2` is the presence of the addtional variable `class-init-form`, which is embedded in the generated code in the penultimate line of the macro.
+
+What are you waiting for? Test this out!
+
+  (expand-macro '(create-class-3 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (define cls3 (create-class-3 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+
+  (send-message cls3 'get-y) ;returns 200
+
+  (define obj5 (call-method cls3 'create-instance))
+
+  (send-message obj5 'get-a) ;returns 1
+
+Iteration 7: Adding class methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Next, we add static methods to our class: note the `class-methods` parameter to the macro -- this would be a list containing lambda expressions that refer to class variables from the `class-vars` list.
+
+(defmacro create-class-4 (class-vars inst-vars class-init-form inst-init-form class-methods inst-methods)
+  (let ((e1 (map (lambda (x) (list x)) class-vars))
+        (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) class-vars))
+        (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) class-vars))
+        (e4 (list (list 'cons (list 'quote 'create-instance) (list 'lambda nil (list 'create-object-3 inst-vars inst-init-form inst-methods)))))
+        (e5 (map (lambda (x) (list 'cons (list 'quote (first x)) (list 'lambda (second x) (third x)))) class-methods)))
+    `(let ,e1
+       ,class-init-form
+       ,(concat (list 'list) e2 e3 e4 e5))))
+                
+Do I have to say the words?
+
+  (expand-macro '(create-class-4 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((prod () (* x y))) ((sum () (+ a b)))))
+
+  (define cls4 (create-class-4 (x y) (a b) (progn (set x 100) (set y 200)) (progn (set a 1) (set b 2)) ((prod () (* x y))) ((sum () (+ a b)))))
+
+  (send-message cls4 'prod) ;returns 20000
+
+  (define obj5 (call-method cls4 'create-instance))
+
+  (send-message obj5 'sum) ;returns 3
+
+Iteration 8: Inheritance
+~~~~~~~~~~~~~~~~~~~~~~~~
+Now we come to the feature that provide objects their raison d'etre: inheritance. For folks not familiar with object oriented programming, inheritance enables reuse of behaviour; we create a class with certain methods, and derive classes (subclasses) from this class. If we send a message to an object of the derived class that refers to a method defined in the parent class, the system will seamlessly identify the method in question and invoke it, rather than throw up its hands and say that it couldn't find the method.
+
+To implement this feature in our system, we need to do two things: a) add a message called `get-parent` to objects and b) modify the `send-message` function so that it doesn't give up if the requested method isn't found, but searches for the method in the superclass of the object.
+
+First, the enhanced `send-message` function:
+
+  (defun send-message (obj method-name &rest params)
+    (dolist (m obj)
+      (if (eq (car m) method-name)
+          (return-from send-message (apply (cdr m) params))))
+    (let ((parent (send-message obj 'get-parent)))
+      (if parent 
+          (apply send-message (concat (list parent method-name) params))
+        (throw (exception 'method-does-not-exist (symbol-name method-name))))))
+
+This code is pretty straightforward, except for the `return-from` clause: since the parameters to `send-message` are passed in `&rest` form, the recursive call to `send-message` needs to be somewhat convoluted (i.e., use the `apply` form) to correctly pass the parameters.
+
+Now that that's out of the way, time to look at object- and class creation:
+
+(defmacro create-object-4 (super-class vars init-form methods)
+  (let ((e1 (map (lambda (x) (list x)) vars))
+        (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) vars))
+        (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) vars))
+        (e4 (map (lambda (x) (list 'cons (list 'quote (first x)) (list 'lambda (second x) (third x)))) methods))
+        (e5 (gensym)))
+    `(let ,e1
+       (let ((,e5 ,(if (null super-class) nil (list 'send-message super-class ''create-instance))))
+         ,init-form
+       ,(concat (list 'list) e2 e3 e4 (list (list 'cons (list 'quote 'get-parent) (list 'lambda () e5))))))))
+
+Let's look at this a bit closely. The first thing is that we pass one more parameter, the superclass. This superclass is used to create the parent object (referred to by the `gensym`ed symbol), by sending the `create-instance` message to the superclass. Note that a class may not have a superclass, so we must create the parent object only if the superclass exists. The rest of the structure of the object creation macro is similar to its earlier avatars. Also note that this macro is never called directly by the user, but only through the `create-instance` message on the class, so passing the superclass to the object creation macro is not really unkosher (for lack of a better word).
+
+OK, what about class creation?
+
+  (defmacro create-class-5 (super-class class-vars inst-vars class-init-form inst-init-form class-methods inst-methods)
+    (let ((e1 (map (lambda (x) (list x)) class-vars))
+          (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) class-vars))
+          (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) class-vars))
+          (e4 (list (list 'cons (list 'quote 'create-instance) (list 'lambda nil (list 'create-object-4 super-class inst-vars inst-init-form inst-methods)))))
+          (e5 (map (lambda (x) (list 'cons (list 'quote (first x)) (list 'lambda (second x) (third x)))) class-methods)))
+      `(let ,e1
+         ,class-init-form
+         ,(concat (list 'list) e2 e3 e4 e5))))
+
+Well, it turns out that class creation is more or less the same as before, except that the superclass is passed as the first parameter to the macro, and the macro does nothing more than pass this through to the `create-instance` method.
+
+Time to test things out.
+
+  (expand-macro '(create-object-4 nil (a) (set a 10) ((inc-a () (+ a 1)))))
+
+  (expand-macro '(create-class-5 nil (a) (x) (set a 10) (set x 1) ((cm1 () (print "cm1"))) ((im1 () (print "im1")))))
+
+  (define sup-cls (create-class-5 nil (a) (x) (set a 10) (set x 1) ((cm1 () (print "cm1"))) ((im1 () (print "im1")))))
+
+  (define child-cls (create-class-5 sup-cls (b c) (y z) (progn (set b 20) (set c 30)) (progn (set y 2) (set z 3))
+                                    ((cm2 () (print "cm2"))) ((im2 () (print "im2")))))
+
+  (define obj6 (call-method sup-cls 'create-instance))
+
+  (send-message obj6 'get-x) ;returns 1
+
+  (define obj7 (call-method child-cls 'create-instance))
+
+  (send-message obj7 'get-x) ;returns 1
+
+  (send-message sup-cls 'get-a) ;returns 10 
+
+  (send-message child-cls 'get-c) ;returns 30
+
+You can also try sending the mesage `get-c` to `obj6` and verify that we get a `method-does-not-exist` exception, since the variable `c` is defined only in the child class and not in the parent class, and `obj6` is an instance of the parent class.
+
+This brings us to the end of our tutorial. One more enhancement we could make to our system is to introduce a class method called `get-parent` which would return the class's parent class object. Another would be introduce a macro that allows for invoking class methods from the object itself (this would entail making the object aware of its class, by adding a method called, say, `get-class`). These are left as exercises for the reader.
+
+Email me with questions, suggestions or comments at rajesh.jayaprakash@gmail.com. Suggestions are also welcome for future pLisp tutorial topics.
+
+Happy hacking!
