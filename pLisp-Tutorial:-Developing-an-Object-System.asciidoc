@@ -4,7 +4,7 @@ This tutorial walks you through developing an object system using pLisp. This tu
 
 It is assumed that you have successfully installed pLisp. Please refer to the https://github.com/shikantaza/pLisp/wiki/FAQ[installation] section in the pLisp Wiki or to the https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[pLisp user manual] (also available in the distribution set) if you have not done so.
 
-It is also assumed that you have a working knowledge of how macros operate. If you're not sure, it is recommended that you go through the file https://github.com/shikantaza/pLisp/blob/master/doc/tutorial.lisp[tutorial.lisp] (particularlt Section 3.9) that is provided along with pLisp documentation.
+It is also assumed that you have a working knowledge of how macros operate. If you're not sure, it is recommended that you go through the file https://github.com/shikantaza/pLisp/blob/master/doc/tutorial.lisp[tutorial.lisp] (particularly Section 3.9) that is provided along with pLisp documentation.
 
 Organization of the Tutorial
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
