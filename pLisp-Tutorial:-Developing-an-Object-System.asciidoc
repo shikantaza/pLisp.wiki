@@ -169,9 +169,11 @@ This code is just a one-liner because all the heavy lifting has been delegated t
 
 Feel free to test this code:
 
-  (expand-macro '(create-class-1 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+  (expand-macro '(create-class-1 (a b) (progn (set a 1) (set b 2)) 
+                                 ((sum () (+ a b)))))
 
-  (define cls1 (create-class-1 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
+  (define cls1 (create-class-1 (a b) (progn (set a 1) (set b 2)) 
+                               ((sum () (+ a b)))))
 
   (define obj3 (call-method cls1 'create-instance))
 
