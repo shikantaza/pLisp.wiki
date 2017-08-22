@@ -166,7 +166,7 @@ Iteration #4: Classes
 ~~~~~~~~~~~~~~~~~~~~
 So far we have been dealing directly with objects, with object creation being performed by external macros like `create-object-1`, `create-object-2`, and so on. The problem with such an approach is the proliferation of such `create-object-*` macros: we would end up needing one such method for each type of object in our application. Moreover, there is no provision to incorporate behaviour common to all instances of objects (i.e., the so-called static or class variables and methods).
 
-To remedy this shortcoming, we will introduce classes in this iteration. This version of classes will be quite limited in fuctionality; the only thing we can do with a class object is to send it the message 'create-instance`, which surprise of surprises, creates an instance of that class.
+To remedy this shortcoming, we will introduce classes in this iteration. This version of classes will be quite limited in fuctionality; the only thing we can do with a class object is to send it the message `create-instance`, which surprise of surprises, creates an instance of that class.
 
 Astute readers may be wondering about the use of the term 'class object'; are classes also objects? Yes, they are:
 
