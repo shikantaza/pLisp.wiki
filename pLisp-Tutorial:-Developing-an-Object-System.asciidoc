@@ -193,7 +193,7 @@ Iteration 5: Classes With Class Variables, Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Next, we will make our classes do something more than just create instances for us; we will adorn them with variables of their own (i.e., class variables), and the means to get and set those variables.
 
-As mentioned earlier, class objects are structurally similar to instance objects, so the code developed for generation of instance getters and setters can be used as-is for classes too:
+As mentioned earlier, class objects are structurally similar to instance objects, so the code developed for the generation of instance getters and setters can be used as-is for classes too:
 
   (defmacro create-class-2 (class-vars inst-vars init-form methods)
     (let ((e1 (map (lambda (x) (list x)) class-vars))
