@@ -1,6 +1,6 @@
 Introduction
 ~~~~~~~~~~~~
-This tutorial walks you through developing an object system using pLisp. This tutorial differs from the other pLisp tutorials in that the focus here is on core language features rather than on the GUI elements and related pLisp features. In fact, this code presented here can be made to work in, say, Common Lisp with almost no changes.
+This tutorial walks you through developing an object system using pLisp. This tutorial differs from the other pLisp tutorials in that the focus here is on core language features rather than on the GUI elements and related pLisp features. In fact, the code presented here can be made to work in, say, Common Lisp with almost no changes.
 
 It is assumed that you have successfully installed pLisp. Please refer to the https://github.com/shikantaza/pLisp/wiki/FAQ[installation] section in the pLisp Wiki or to the https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[pLisp user manual] (also available in the distribution set) if you have not done so.
 
