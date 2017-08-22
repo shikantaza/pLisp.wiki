@@ -146,7 +146,7 @@ Our next iteration is to add initializers and instance methods to our object. In
          ,init-form
          ,(concat (list 'list) e2 e3 e4))))
 
-This code differs from the one in the previous iteration in that there are two more parameters passed to it: `init-form` and `methods`. `init-form` is an expression that assigns values to the object variables, while `methods` is a list of lambda expressions. For example, consider this example:
+This code differs from the one in the previous iteration in that there are two more parameters passed to it: `init-form` and `methods`. `init-form` is an expression that assigns values to the object variables, while `methods` is a list of lambda expressions. For example, consider this:
 
   (create-object-3 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b))))
 
