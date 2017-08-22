@@ -102,17 +102,17 @@ The macro used for object creation in Interation 1 works only for exactly two me
 
 I'll first put down the code for the macro, then dissect it line by line.
 
-(defmacro create-object-2 (&rest params)
-  (let ((e1 (map (lambda (x) (list x)) params))
-        (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) params))
-        (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) params)))
-    `(let ,e1
-       ,(concat (list 'list) e2 e3))))
+  (defmacro create-object-2 (&rest params)
+    (let ((e1 (map (lambda (x) (list x)) params))
+          (e2 (map (lambda (x) (list 'cons (list 'quote (build-getter x)) (list 'lambda nil x))) params))
+          (e3 (map (lambda (x) (list 'cons (list 'quote (build-setter x)) (list 'lambda '(v) (list 'set x 'v)))) params)))
+      `(let ,e1
+         ,(concat (list 'list) e2 e3))))
 
-. Since we are want the code to be generic, the arguments to the macro are passed using the `&rest` keyword. Please refer to the online help if you're not sure how `&rest` works.
+. Since we want the code to be generic, the arguments to the macro are passed using the `&rest` keyword. Please refer to the online help if you're not sure how `&rest` works.
 . The first line of the let binding expression creates the form `((v1) (v2) ...)` where `v1`, `v2`, ... are the variables with which `create-object-2` is invoked.
 . The second line of the let binding creates getters, i.e., the form `((cons 'get-v1 (lambda () v1)) (cons 'get-v2 (lambda () v2)) ...)
-. The third line similaryly creates the setters
+. The third line similarly creates the setters
 . The backquoted form put everything together and builds the let closure itself
 
 You can confirm that this works as intended:
