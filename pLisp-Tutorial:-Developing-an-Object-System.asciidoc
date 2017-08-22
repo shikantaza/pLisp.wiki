@@ -290,7 +290,7 @@ Do I have to say the words?
 
 Iteration #8: Inheritance
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Now we come to the feature that provide objects their raison d'etre: inheritance. For folks not familiar with object oriented programming, inheritance enables reuse of behaviour; we create a class with certain methods, and derive classes (subclasses) from this class. If we send a message to an object of the derived class that refers to a method defined in the parent class, the system will seamlessly identify the method in question and invoke it, rather than throw up its hands and say that it couldn't find the method.
+Now we come to the feature that arguably provides objects their raison d'etre: inheritance. For folks not familiar with object oriented programming, inheritance enables reuse of behaviour; we create a class with certain methods, and derive classes (subclasses) from this class. If we send a message to an object of the derived class that refers to a method defined in the parent class, the system will seamlessly identify the method in question and invoke it, rather than throw up its hands and say that it couldn't find the method.
 
 To implement this feature in our system, we need to do two things: a) add a message called `get-parent` to objects and b) modify the `send-message` function so that it doesn't give up if the requested method isn't found, but searches for the method in the superclass of the object.
 
