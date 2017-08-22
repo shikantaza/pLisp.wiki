@@ -368,7 +368,7 @@ Time to test things out.
 
 You can also try sending the mesage `get-c` to `obj6` and verify that we get a `method-does-not-exist` exception, since the variable `c` is defined only in the child class and not in the parent class, and `obj6` is an instance of the parent class.
 
-This brings us to the end of our tutorial. One more enhancement we could make to our system is to introduce a class method called `get-parent` which would return the class's parent class object (i.e., inheritance for class objects). Another would be to introduce a macro that allows for invoking class methods from the object itself (this would entail making the object aware of its class, by adding a method called, say, `get-class`). These are left as exercises for the reader.
+That brings us to the end of our tutorial. One more enhancement we could make to our system is to introduce a class method called `get-parent` which would return the class's parent class object (i.e., inheritance for class objects). Another would be to introduce a macro that allows for invoking class methods from the object itself (this would entail making the object aware of its class, by adding a method called, say, `get-class`). These are left as exercises for the reader.
 
 Email me with questions, suggestions or comments at rajesh.jayaprakash@gmail.com. Suggestions are also welcome for future pLisp tutorial topics.
 
