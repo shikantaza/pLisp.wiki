@@ -22,7 +22,7 @@ Organization of the Tutorial
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 We proceed through this tutorial in an incremental manner, i.e., we start with a minimally functional object system (with just slots to store member data) and successively build on it until we end up with a more-or-less full-featured system that includes getters and setters, constructors, class initializers and inheritance. Each successive iteration can be executed and tested in stand-alone mode to make it easier to follow and experiment with.
 
-What is an object?
+What is an Object?
 ~~~~~~~~~~~~~~~~~~
 At its most basic, an object is a bundle of some state and some code that acts on this state. It does this state manipulation in response to messages it receives from its environment. Therefore it makes sense to represent an object in pLisp as below:
 
@@ -49,7 +49,7 @@ The implementation of `send-message` is pretty straightforward: loop through the
 
 Right now this object implementation is pretty crude, to say the least. We will fix this as we proceed further, using this template for all the objects (and, in fact, classes) that we create in this tutorial. 
        
-Iteration 1: Generating objects with simple getters and setters
+Iteration 1: Generating Objects With Simple Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Our first attempt at building an object system will automate the process of object creation: given two variable names, our code will create the above let-closure encompassing these two variables. For example, given two variable `x` and `y`, the resultant object will look like this:
 
@@ -108,7 +108,7 @@ We can now create the object and test it:
 
 We are ready to move to the next level.
 
-Iteration 2: Generating objects with getters and setters for a list of member variables
+Iteration 2: Generating Objects With Getters and Setters For a List of Member Variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 The macro used for object creation in Interation 1 works only for exactly two member variables. While still useful, we would like to generalize it to handle a variable number of member variables, i.e., it should be generic enough to handle requests like `(create-object-1 x y z)` and `(create-object-1 a)`.
 
@@ -135,7 +135,7 @@ You can confirm that this works as intended:
 
   (send-message obj2 'get-a) ; returns 100
 
-Iteration 3: Objects with initializers and additional (instance) methods
+Iteration 3: Objects With Initializers and Additional (Instance) Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Our next iteration is to add initializers and instance methods to our object. Initializers will bind our object's variables to initial values (either computed or constant), while instance methods will provide additional means to manipulate the object's state.
 
@@ -191,7 +191,7 @@ Feel free to test this code:
 
   (call-method obj3 'sum) ;returns 3
 
-Iteration 5: Classes with class variables, getters and setters
+Iteration 5: Classes With Class Variables, Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Next, we will make our classes do something more than just create instances for us; we will adorn them with variables of their own (i.e., class variables), and the means to get and set those variables.
 
@@ -223,7 +223,7 @@ Also, test this code:
 
   (call-method obj4 'get-b) ;returns 2
 
-Iteration 6: Adding class initializers
+Iteration 6: Adding Class Initializers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 In this iteration, we will add class initialization code to the class. Conceptually this is exactly the same as instance intialization:
 
@@ -256,7 +256,7 @@ What are you waiting for? Test this out!
 
   (send-message obj5 'get-a) ;returns 1
 
-Iteration 7: Adding class methods
+Iteration 7: Adding Class Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Next, we add static methods to our class: note the `class-methods` parameter to the macro -- this would be a list containing lambda expressions that refer to class variables from the `class-vars` list.
 
