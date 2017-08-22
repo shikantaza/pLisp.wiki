@@ -98,7 +98,7 @@ We can now create the object and test it:
 
   (define an-object (create-object-1 a b))
 
-  (send-message an-object 'get-a) ; returns nil
+  (send-message an-object 'get-a) ;returns nil
 
   (send-message an-object 'set-a 42)
 
@@ -108,7 +108,7 @@ We are ready to move to the next level.
 
 Iteration 2: Generating Objects With Getters and Setters For a List of Member Variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The macro used for object creation in Interation 1 works only for exactly two member variables. While still useful, we would like to generalize it to handle a variable number of member variables, i.e., it should be generic enough to handle requests like `(create-object-1 x y z)` and `(create-object-1 a)`.
+The macro used for object creation in Iteration 1 works only for exactly two member variables. While still useful, we would like to generalize it to handle a variable number of member variables, i.e., it should be generic enough to handle requests like `(create-object-1 x y z)` and `(create-object-1 a)`.
 
 I'll first put down the code for the macro, then dissect it line by line.
 
@@ -131,7 +131,7 @@ You can confirm that this works as intended:
 
   (send-message obj2 'set-a 100)
 
-  (send-message obj2 'get-a) ; returns 100
+  (send-message obj2 'get-a) ;returns 100
 
 Iteration 3: Objects With Initializers and Additional (Instance) Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -160,7 +160,7 @@ You can test things out as usual:
 
   (define obj3 (create-object-3 (a b) (progn (set a 1) (set b 2)) ((sum () (+ a b)))))
 
-  (send-message obj3 'sum) ; returns 3
+  (send-message obj3 'sum) ;returns 3
 
 Iteration 4: Classes
 ~~~~~~~~~~~~~~~~~~~~
