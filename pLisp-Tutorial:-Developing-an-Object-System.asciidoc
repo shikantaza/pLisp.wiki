@@ -170,8 +170,8 @@ To remedy this shortcoming, we will introduce classes in this iteration. This ve
 
 Astute readers may be wondering about the use of the term 'class object'; are classes also objects? Yes, they are:
 
-(defmacro create-class-1 (vars init-form methods)
-  `(list (cons 'create-instance (lambda () (create-object-3 ,vars ,init-form ,methods)))))
+  (defmacro create-class-1 (vars init-form methods)
+    `(list (cons 'create-instance (lambda () (create-object-3 ,vars ,init-form ,methods)))))
 
 A class created using the above macro is again a list object with a tagged lambda form, albeit with only one tag, viz., `create-instance`.
 
