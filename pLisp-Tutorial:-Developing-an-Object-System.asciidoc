@@ -187,9 +187,9 @@ Feel free to test this code:
   (define cls1 (create-class-1 (a b) (progn (set a 1) (set b 2)) 
                                ((sum () (+ a b)))))
 
-  (define obj3 (call-method cls1 'create-instance))
+  (define obj3 (send-message cls1 'create-instance))
 
-  (call-method obj3 'sum) ;returns 3
+  (send-message obj3 'sum) ;returns 3
 
 Iteration 5: Classes With Class Variables, Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -219,9 +219,9 @@ Also, test this code:
 
   (send-message cls2 'get-x) ;returns nil
 
-  (define obj4 (call-method cls2 'create-instance))
+  (define obj4 (send-message cls2 'create-instance))
 
-  (call-method obj4 'get-b) ;returns 2
+  (send-message obj4 'get-b) ;returns 2
 
 Iteration 6: Adding Class Initializers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -252,7 +252,7 @@ What are you waiting for? Test this out!
 
   (send-message cls3 'get-y) ;returns 200
 
-  (define obj5 (call-method cls3 'create-instance))
+  (define obj5 (send-message cls3 'create-instance))
 
   (send-message obj5 'get-a) ;returns 1
 
@@ -286,7 +286,7 @@ Do I have to say the words?
 
   (send-message cls4 'prod) ;returns 20000
 
-  (define obj5 (call-method cls4 'create-instance))
+  (define obj5 (send-message cls4 'create-instance))
 
   (send-message obj5 'sum) ;returns 3
 
@@ -354,11 +354,11 @@ Time to test things out.
                                     ((cm2 () (print "cm2"))) 
                                     ((im2 () (print "im2")))))
 
-  (define obj6 (call-method sup-cls 'create-instance))
+  (define obj6 (send-message sup-cls 'create-instance))
 
   (send-message obj6 'get-x) ;returns 1
 
-  (define obj7 (call-method child-cls 'create-instance))
+  (define obj7 (send-message child-cls 'create-instance))
 
   (send-message obj7 'get-x) ;returns 1
 
