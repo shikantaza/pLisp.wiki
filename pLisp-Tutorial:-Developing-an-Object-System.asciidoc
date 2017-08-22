@@ -17,6 +17,8 @@ Expressions are evaluated by typing them in the Workspace, which can be opened e
 image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/workspace.png[Workspace]
 
 Use the broom icon in either of the windows to clear their contents. You can save your work to an image and reopen the image file to continue from your last session by using the Save Image functionality in the Transcript. Note that you will have to explicitly mention the image file (`plisp -i <image file>`) if it's not named 'plisp.image'.
+
+If you would like to access the online help for any pLisp operator, move the cursor to that symbol and press F1.
  
 Organization of the Tutorial
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
