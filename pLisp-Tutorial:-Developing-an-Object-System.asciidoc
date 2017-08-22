@@ -47,7 +47,7 @@ The implementation of `send-message` is pretty straightforward: loop through the
 
 Right now this object implementation is pretty crude, to say the least. We will fix this as we proceed further, using this template for all the objects (and, in fact, classes) that we create in this tutorial. 
        
-Iteration 1: Generating Objects With Simple Getters and Setters
+Iteration #1: Generating Objects With Simple Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Our first attempt at building an object system will automate the process of object creation: given two variable names, our code will create the above let-closure encompassing these two variables. For example, given two variable `x` and `y`, the resultant object will look like this:
 
@@ -106,9 +106,9 @@ We can now create the object and test it:
 
 We are ready to move to the next level.
 
-Iteration 2: Generating Objects With Getters and Setters For a List of Member Variables
+Iteration #2: Generating Objects With Getters and Setters For a List of Member Variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The macro used for object creation in Iteration 1 works only for exactly two member variables. While still useful, we would like to generalize it to handle a variable number of member variables, i.e., it should be generic enough to handle requests like `(create-object-1 x y z)` and `(create-object-1 a)`.
+The macro used for object creation in Iteration #1 works only for exactly two member variables. While still useful, we would like to generalize it to handle a variable number of member variables, i.e., it should be generic enough to handle requests like `(create-object-1 x y z)` and `(create-object-1 a)`.
 
 I'll first put down the code for the macro, then dissect it line by line.
 
@@ -133,7 +133,7 @@ You can confirm that this works as intended:
 
   (send-message obj2 'get-a) ;returns 100
 
-Iteration 3: Objects With Initializers and Additional (Instance) Methods
+Iteration #3: Objects With Initializers and Additional (Instance) Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Our next iteration is to add initializers and instance methods to our object. Initializers will bind our object's variables to initial values (either computed or constant), while instance methods will provide additional means to manipulate the object's state.
 
@@ -162,7 +162,7 @@ You can test things out as usual:
 
   (send-message obj3 'sum) ;returns 3
 
-Iteration 4: Classes
+Iteration #4: Classes
 ~~~~~~~~~~~~~~~~~~~~
 So far we have been dealing directly with objects, with object creation being performed by external macros like `create-object-1`, `create-object-2`, and so on. The problem with such an approach is the proliferation of such `create-object-*` macros: we would end up needing one such method for each type of object in our application. Moreover, there is no provision to incorporate behaviour common to all instances of objects (i.e., the so-called static or class variables and methods).
 
@@ -175,7 +175,7 @@ Astute readers may be wondering about the use of the term 'class object'; are cl
 
 A class created using the above macro is again a list object with a tagged lambda form, albeit with only one tag, viz., `create-instance`.
 
-This code is just a one-liner because all the heavy lifting has been delegated to the `create-object-3` macro developed in Iteration 3, and the class does not do much else.
+This code is just a one-liner because all the heavy lifting has been delegated to the `create-object-3` macro developed in Iteration #3, and the class does not do much else.
 
 Feel free to test this code:
 
@@ -189,7 +189,7 @@ Feel free to test this code:
 
   (send-message obj3 'sum) ;returns 3
 
-Iteration 5: Classes With Class Variables, Getters and Setters
+Iteration #5: Classes With Class Variables, Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Next, we will make our classes do something more than just create instances for us; we will adorn them with variables of their own (i.e., class variables), and the means to get and set those variables.
 
@@ -203,7 +203,7 @@ As mentioned earlier, class objects are structurally similar to instance objects
       `(let ,e1
          ,(concat (list 'list) e2 e3 e4))))
                 
-Since this code is similar to that developed in Iteration 2 for instance objects, please refer back to Iteration 2 in case you are not sure how things work.
+Since this code is similar to that developed in Iteration #2 for instance objects, please refer back to Iteration #2 in case you are not sure how things work.
 
 Also, test this code:
 
@@ -221,7 +221,7 @@ Also, test this code:
 
   (send-message obj4 'get-b) ;returns 2
 
-Iteration 6: Adding Class Initializers
+Iteration #6: Adding Class Initializers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 In this iteration, we will add class initialization code to the class. Conceptually this is exactly the same as instance intialization:
 
@@ -254,7 +254,7 @@ What are you waiting for? Test this out!
 
   (send-message obj5 'get-a) ;returns 1
 
-Iteration 7: Adding Class Methods
+Iteration #7: Adding Class Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Next, we add static methods to our class: note the `class-methods` parameter to the macro -- this would be a list containing lambda expressions that refer to class variables from the `class-vars` list.
 
@@ -288,7 +288,7 @@ Do I have to say the words?
 
   (send-message obj5 'sum) ;returns 3
 
-Iteration 8: Inheritance
+Iteration #8: Inheritance
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Now we come to the feature that provide objects their raison d'etre: inheritance. For folks not familiar with object oriented programming, inheritance enables reuse of behaviour; we create a class with certain methods, and derive classes (subclasses) from this class. If we send a message to an object of the derived class that refers to a method defined in the parent class, the system will seamlessly identify the method in question and invoke it, rather than throw up its hands and say that it couldn't find the method.
 
