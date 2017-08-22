@@ -1,3 +1,7 @@
-link:../wiki/pLisp-Bitcoin-Tutorial[pLisp Bitcoin Tutorial]
+link:https://github.com/shikantaza/pLisp/blob/master/doc/tutorial.lisp[pLisp Language Basics]
+ 
+link:../wiki/pLisp-Bitcoin-Tutorial[Developing a Bitcoin Client in pLisp]
 
 link:../wiki/pLisp-Tutorial:-Developing-a-Unit-Testing-Framework[Developing a Unit Testing Framework in pLisp]
+
+link:../wiki//pLisp-Tutorial:-Developing-an-Object-System[Developing an Object System in pLisp]
