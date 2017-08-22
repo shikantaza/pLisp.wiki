@@ -121,7 +121,7 @@ I'll first put down the code for the macro, then dissect it line by line.
 
 . Since we want the code to be generic, the arguments to the macro are passed using the `&rest` keyword. Please refer to the online help if you're not sure how `&rest` works.
 . The first line of the let binding expression creates the form '((v1) (v2) ...)' where 'v1', 'v2', ... are the variables with which `create-object-2` is invoked.
-. The second line of the let binding creates getters, i.e., the form `((cons 'get-v1 (lambda () v1)) (cons 'get-v2 (lambda () v2)))`
+. The second line of the let binding creates getters, i.e., the form `((coons 'get-v1 (lambda () v1)) (cons 'get-v2 (lambda () v2)))`
 . The third line similarly creates the setters
 . The backquoted form put everything together and builds the let closure itself
 
