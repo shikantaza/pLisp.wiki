@@ -305,7 +305,7 @@ First, the enhanced `send-message` function:
           (apply send-message (concat (list parent method-name) params))
         (throw (exception 'method-does-not-exist (symbol-name method-name))))))
 
-This code is pretty straightforward, except for the `return-from` clause: since the parameters to `send-message` are passed in `&rest` form, the recursive call to `send-message` needs to be somewhat convoluted (i.e., use the `apply` form) to correctly pass the parameters.
+This code is pretty straightforward, except for the two recursive calls to `send-message` (the `return-from` clause and the penultimate line of the function): since the parameters to `send-message` are passed in `&rest` form, these calls need to be somewhat convoluted (i.e., use the `apply` form) to correctly pass the parameters.
 
 Now that that's out of the way, time to look at object- and class creation:
 
