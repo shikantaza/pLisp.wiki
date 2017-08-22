@@ -8,7 +8,7 @@ It is also assumed that you have a working knowledge of how macros operate. If y
 
 A Quick Primer on Using pLisp
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-pLisp can be invoked from the command line or by double clicking on the executable in the File Manager of your platform after navigating to the installation directory. This will bring up the Transcript window, which is used to display the results of evaluating expressions:
+pLisp can be invoked from the command line or by double clicking on the executable in the file manager of your platform after navigating to the installation directory. This will bring up the Transcript window, which is used to display the results of evaluating expressions:
 
 image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/transcript.png[Transcript]
 
