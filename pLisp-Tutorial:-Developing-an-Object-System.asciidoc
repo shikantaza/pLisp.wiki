@@ -343,10 +343,12 @@ Time to test things out.
   (expand-macro '(create-object-4 nil (a) (set a 10) ((inc-a () (+ a 1)))))
 
   (expand-macro '(create-class-5 nil (a) (x) (set a 10) (set x 1) 
-                ((cm1 () (print "cm1"))) ((im1 () (print "im1")))))
+                                 ((cm1 () (print "cm1"))) 
+                                 ((im1 () (print "im1")))))
 
   (define sup-cls (create-class-5 nil (a) (x) (set a 10) (set x 1) 
-                  ((cm1 () (print "cm1"))) ((im1 () (print "im1")))))
+                                  ((cm1 () (print "cm1"))) 
+                                  ((im1 () (print "im1")))))
 
   (define child-cls (create-class-5 sup-cls (b c) (y z) 
                                     (progn (set b 20) (set c 30)) 
