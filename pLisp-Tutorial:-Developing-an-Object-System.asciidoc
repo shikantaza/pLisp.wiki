@@ -35,13 +35,13 @@ For example, a counter object can be constructed as:
 
 Evaluating this expression creates closures using the two lambda expressions, which refer to the let binding variable 'v'. These closures are put into a list object after tagging them with symbols to enable easy access to them.
 
-Assuming that the above expression has been evaluated and its result assigned to a variable `inc-obj`, we can send messages to it:
+Assuming that the above expression has been evaluated and its result assigned to a variable `counter-obj`, we can send messages to it:
 
-  (send-message inc-obj 'get-value) ;returns 0
+  (send-message counter-obj 'get-value) ;returns 0
 
 and
 
-  (send-message inc-obj 'inc) ; increments the variable v
+  (send-message counter-obj 'inc) ; increments the variable v
 
 The implementation of `send-message` is pretty straightforward: loop through the list representing the object, extract the method corresponding to the matching symbol name, and invoke that method with the passed parameters, if any (there are none in this particular case). We will do this just a bit later.
 
