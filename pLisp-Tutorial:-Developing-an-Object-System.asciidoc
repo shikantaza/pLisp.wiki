@@ -49,7 +49,7 @@ Right now this object implementation is pretty crude, to say the least. We will 
        
 Iteration #1: Generating Objects With Simple Getters and Setters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Our first attempt at building an object system will automate the process of object creation: given two variable names, our code will create the above let-closure encompassing these two variables. For example, given two variables `x` and `y`, the resultant object will look like this:
+Our first attempt at building an object system will automate the process of object creation: given two variable names, our code will create the above let-closure encompassing these two variables and their getters and setters. For example, given two variables `x` and `y`, the resultant object will look like this:
 
   (let ((x)
         (y))
