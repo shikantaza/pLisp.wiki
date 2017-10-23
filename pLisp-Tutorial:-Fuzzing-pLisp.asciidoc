@@ -102,7 +102,7 @@ Since we will be working with the length of this list quite often, it makes sens
 
   (define len-keywords-lst (length keywords-lst))
 
-Now, onto the already-defined top-level symbols. This list is usually only available via the System Browser, but there is hidden primitive called `env` (go ahead and try out this primitive in the Workspace) that can be used to get programmatic access to the list:
+Now, onto the already-defined top-level symbols. This list is usually only available via the System Browser, but there is a hidden primitive called `env` (go ahead and try out this primitive in the Workspace) that can be used to get programmatic access to the list:
 
   (define top-level-syms-lst (map car (env)))
 
