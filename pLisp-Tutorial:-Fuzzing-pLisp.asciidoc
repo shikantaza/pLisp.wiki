@@ -12,7 +12,7 @@ Fuzzing is used to test programs that take structured input. The trick is to foo
 
 Since inputs to pLisp are S-expressions, i.e., lists of atoms enclosed in parens, the structure of the input data is straightforward (and universal). Therefore, in order to fuzz test pLisp, all we have to do is generate random S-expressions and feed them to pLisp.
 
-Since pLisp (and Lisp in general) contains an `eval` form, we get to do this fuzz testing _within pLisp itself_. Oh, and the fact that code is data, i.e., https://en.wikipedia.org/wiki/Homoiconicity[homoiconicity] helps as well.
+Since pLisp (and Lisp in general) contains an `eval` form, we get to do this fuzz testing _within pLisp itself_. Oh, and the fact that code is data, i.e., https://en.wikipedia.org/wiki/Homoiconicity[homoiconicity], helps as well.
 
 A Quick Primer on Using pLisp
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
