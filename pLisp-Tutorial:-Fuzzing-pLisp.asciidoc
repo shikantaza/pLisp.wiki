@@ -172,7 +172,7 @@ To do the fuzz-testing, for example, you can evaluate this bit of code:
 
   (fuzz-test 5 2)
 
-If all goes well, and you have not triggered a pLisp bug that's been lying in wait all this while, you will not have pLisp crash on you, but will instead see a bunch of exceptions complaining about ill-formed expressions, attempts to invoke objects that are not functions, and so on. In fact, it may be a better option to invoke the above expression in single-expression mode by saving the pLisp image in GUI mode (to, say, 'plisp-fuzz-tesing.image'), exiting, and then running the command `plisp -i plisp-fuzz-testing.image -e '(fuzz-test 5 2)'`.
+If all goes well, and you have not triggered a pLisp bug that's been lying in wait all this while, you will not have pLisp crash on you, but will instead see a bunch of exceptions complaining about ill-formed expressions, attempts to invoke objects that are not functions, and so on. In fact, it may be a better option to invoke the above expression in single-expression mode by saving the pLisp image in GUI mode (to, say, 'plisp_fuzz_testing.image'), exiting, and then running the command `plisp -i plisp_fuzz_testing.image -e '(fuzz-test 5 2)'`.
 
 You might have noticed that all our generated atoms are symbols: in a real-world scenario you would want to generate other types of atom like floats, integers, and strings. This can be done by suitably modifying the `generate-random-atom` function and is left as an exercise for the reader.
 
