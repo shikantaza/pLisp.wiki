@@ -72,7 +72,7 @@ Since we would need random _integers_, we create a pLisp function to generate a 
   (defun generate-random-int (low high)
     (cast-to-int (+ (* (- high low) (random)) low)))
 
-Note the presence of a function called `cast-to-int` that casts the given floating point number to an integer (be sure to evaluate this code as well, otherwise the definition of `generate-random-int` would be incomplete):
+Note the presence of a function called `cast-to-int` that casts the given floating point number to an integer (be sure to evaluate this code as well, otherwise the definition of `generate-random-int` would be incomplete -- indicated by an 'Undefined symbol' warning when you evaluated the above code. On a related note, the dynamic nature of pLisp enables us to fill in missing top-level objects' definitions later and still have dependent objects link to these definitions automtically):
 
   (defun cast-to-int (x)
     (call-foreign-function "cast_to_int" integer ((x float))))
@@ -96,23 +96,17 @@ The list of pLisp keywords is defined as below:
                              'in-package 'export-package 'create-image 'save-object 'load-object 'load-file 'profile
                              'time 'env 'expand-macro 'eval 'break 'resume 'abort))
 
-Since we will be working with the length of this list quite often, it makes sense to capture it in another top-level object:
-
-  (define len-keywords-lst (length keywords-lst))
-
 Now, onto the already-defined top-level symbols. This list is usually only available via the System Browser, but there is a hidden primitive called `env` (go ahead and try out this primitive in the Workspace) that can be used to get programmatic access to the list:
 
   (define top-level-syms-lst (map car (env)))
 
 `map` and `car` are used because the `(env)` invocation produces a list of pairs of top-level symbols and their bound values, and we're interested only in the names of the symbols for this exercise. 
 
-As earlier, we also capture the length of the top-level symbols list to speed things up:
-
-  (define len-top-level-syms-lst (length top-level-syms-lst))
-
-Finally, we create a combined list using the `concat` operator (and record its length):
+Finally, we create a combined list using the `concat` operator:
 
   (define atoms-lst (concat top-level-syms-lst keywords-lst))
+
+Since we will be querying for the length of this list quite often, we store its length in a top-level object to speed things up:
 
   (define len-atom-lst (+ len-top-level-syms-lst len-keywords-lst))
 
@@ -135,7 +129,6 @@ Moving on to generating random expressions:
         (let ((count (generate-random-int 0 3))
               (f (lambda (x) (generate-exp max-depth (+ curr-depth 1)))))
           (map f (range 1 count 1))))))
-
 
 This function relies on the fact that S-expressions can be thought of as trees (this arises naturally from the fact that lists--which is what S-expressions are--are internally defined as CONS cells). The first parameter to the function dictates the depth of the to-be-generated S-expression (tree), while the second parameter helps us to keep track of where we are in the generation process (a value of zero indicates that we are at the root; this value gets incremented each time we descend a level in the tree).
 
@@ -168,9 +161,9 @@ Here's how it works:
   
 To do the fuzz-testing, for example, you can evaluate this bit of code:
 
-  (fuzz-test 5 2)
+  (fuzz-test 10 5)
 
-If all goes well, and you have not triggered a pLisp bug that's been lying in wait all this while, you will not have pLisp crash on you, but will instead see a bunch of exceptions complaining about ill-formed expressions, attempts to invoke objects that are not functions, and so on. In fact, it may be a better option to invoke the above expression in single-expression mode by saving the pLisp image in GUI mode (to, say, 'plisp_fuzz_testing.image'), exiting, and then running the command `plisp -i plisp_fuzz_testing.image -e '(fuzz-test 5 2)'`.
+If all goes well, and you have not triggered a pLisp bug that's been lying in wait all this while, you will not have pLisp crash on you, but will instead see a bunch of exceptions complaining about ill-formed expressions, attempts to invoke objects that are not functions, and so on. In fact, it may be a better option to invoke the above expression in single-expression mode by saving the pLisp image in GUI mode (to, say, 'plisp_fuzz_testing.image'), exiting, and then running the command `plisp -i plisp_fuzz_testing.image -e '(fuzz-test 10 5)'`.
 
 You might have noticed that all our generated atoms are symbols: in a real-world scenario you would want to generate other types of atom like floats, integers, and strings. This can be done by suitably modifying the `generate-random-atom` function and is left as an exercise for the reader.
 
