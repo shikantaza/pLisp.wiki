@@ -4,6 +4,16 @@ This tutorial is a primer on fuzzing, a technique of testing a system by feeding
 
 It is assumed that you have successfully installed pLisp. Please refer to the https://github.com/shikantaza/pLisp/wiki/FAQ[installation] section in the pLisp Wiki or to the https://github.com/shikantaza/pLisp/raw/master/doc/pLisp_User_Manual.pdf[pLisp user manual] (also available in the distribution set) if you have not done so.
 
+Fuzz Testing
+~~~~~~~~~~~~
+Fuzz testing is a quality assurance technique in which large quantities of randomly generated test data is fed to a program to see whether the program handles the data as expected or not. Refer to the https://en.wikipedia.org/wiki/Fuzzing[Wikipedia article] for more details.
+
+Fuzzing is used to test programs that take structured input. The trick is to fool the parser into accepting input that meets the expected structure, but is still invalid, thereby getting a better handle on how the program handles invalid data.
+
+Since inputs to pLisp are S-expressions, i.e., lists of atoms enclosed in parens, the structure of the input data is straightforward (and universal). Therefore, in order to fuzz test pLisp, all we have to do is generate random S-expressions and feed them to pLisp.
+
+Since pLisp (and Lisp in general) contains an `eval` form, we get to do this fuzz testing -_within pLisp itself_. Oh, and the fact that code is data, i.e., https://en.wikipedia.org/wiki/Homoiconicity[homoiconicity] helps as well.
+
 A Quick Primer on Using pLisp
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 pLisp can be invoked from the command line or by double clicking on the executable in the file manager of your platform after navigating to the installation directory. This will bring up the Transcript window, which is used to display the results of evaluating expressions:
