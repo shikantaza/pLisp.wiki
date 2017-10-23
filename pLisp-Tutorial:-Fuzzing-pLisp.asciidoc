@@ -13,3 +13,26 @@ image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testi
 Use the broom icon in either of the windows to clear their contents. You can save your work to an image and reopen the image file to continue from your last session by using the Save Image functionality in the Transcript. Note that you will have to explicitly mention the image file (`plisp -i <image file>`) if it's not named 'plisp.image'.
 
 If you would like to access the online help for any pLisp operator, move the cursor to that symbol and press F1.
+
+Organizing the Tutorial Objects
+-------------------------------
+We will create a package called 'fuzz-testing-example' to store the pLisp objects created in this tutorial.
+
+To do this, open the Workspace window either by clicking on the Workspace icon in the toolbar, or by pressing F7. The Workspace should appear as indicated:
+
+image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/workspace.png[Workspace]
+Click on the broom icon in the Workspace window to clear its contents. You are now ready to type stuff into the window.
+
+Now type the following code in the Workspace and executing it either by pressing Control+Enter or by selecting the text and clicking on the Evaluate button on the toolbar:
+
+  (create-package "fuzz-testing-example")
+
+An alternate way to create the package is to invoke the System Browser from the Transcript window and use the 'Create Package' toolbar button in the System Browser. Feel free to use either of these methods.
+
+After the successful creation of the package, navigate to the package using the `in-package` command:
+
+  (in-package "fuzz-testing-example")
+
+You will notice that the title of the Workspace window now reflects the fact that we are in the `fuzz-testing-example` package.
+
+<screenshot showing package creation code (and package name in Workspace title)>
