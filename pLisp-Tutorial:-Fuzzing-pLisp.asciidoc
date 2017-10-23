@@ -106,7 +106,7 @@ Now, onto the already-defined top-level symbols. This list is usually only avail
 
   (define top-level-syms-lst (map car (env)))
 
-`map` and `car` are used because the `(env)` invocation produces a list of pairs of top-level symbols, and we're interested only in the names of the symbols for this exercise. 
+`map` and `car` are used because the `(env)` invocation produces a list of pairs of top-level symbols and their bound values, and we're interested only in the names of the symbols for this exercise. 
 
 As earlier, we also capture the length of the top-level symbols list to speed things up:
 
