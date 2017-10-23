@@ -45,8 +45,6 @@ After the successful creation of the package, navigate to the package using the 
 
 You will notice that the title of the Workspace window now reflects the fact that we are in the `fuzz-testing-example` package.
 
-<screenshot showing package creation code (and package name in Workspace title)>
-
 Randomness
 ~~~~~~~~~~
 To generate random input expressions, we need a random number generator. In pLisp, this is provided by the 'plisp_random()' native function defined in the pLisp native library libplisp.so.
