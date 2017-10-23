@@ -46,3 +46,138 @@ After the successful creation of the package, navigate to the package using the 
 You will notice that the title of the Workspace window now reflects the fact that we are in the `fuzz-testing-example` package.
 
 <screenshot showing package creation code (and package name in Workspace title)>
+
+Randomness
+~~~~~~~~~~
+To generate random input expressions, we need a random number generator. In pLisp, this is provided by the 'plisp_random()' native function defined in the pLisp native library libplisp.so.
+
+We therefore load the native library first:
+
+  (load-foreign-library "libplisp")
+
+This library also contains a function called 'init_random_seed()' to initialize the random seed, so that we are not stuck with a deterministic set of inputs.
+
+Next, we need wrapper functions in pLisp for the above two functions:
+
+  (defun random ()
+    (call-foreign-function "plisp_random" float nil))
+
+  (defun init-random-seed ()
+    (call-foreign-function "init_random_seed" void nil))
+
+Please refer to the online help on `call-foreign-function` to know more about working with foreign functions and libraries.
+
+The native function 'plisp_random()' in turn uses the built-in C library function, and returns a floating point number between 0 and 1.
+
+Since we would need random _integers_, we create a pLisp function to generate a random integer between a given pair of low and high integers:
+
+  (defun generate-random-int (low high)
+    (cast-to-int (+ (* (- high low) (random)) low)))
+
+Note the presence of a function called `cast-to-int` that casts the given floating point number to an integer (be sure to evaluate this code as well, otherwise the definition of `generate-random-int` would be incomplete):
+
+  (defun cast-to-int (x)
+    (call-foreign-function "cast_to_int" integer ((x float))))
+
+As the above definition indicates, `cast-to-int` invokes a similarly-named native function to do the job. The astute reader may be wondering why we need a foreign function to do a job as simple as casting a float to an int; I'll have to delve into the internals of pLisp, and how objects like floats and integers are represented and implemented to explain this, so you'll have to take my word for the necessity (and pardon me for the hand-waving).
+
+Corpus of Input Atoms
+~~~~~~~~~~~~~~~~~~~~~
+Now that we have the infrastructure for generating random numbers, we next focus on the input atoms that will go into our random expressions.
+
+We have two sources for input atoms: a) the list of pLisp keywords and b) the list of already-defined top-level symbols available when we invoke plisp.
+
+The list of pLisp keywords is defined as below:
+
+  (define keywords-lst (list 'let 'letrec 'if 'set 'lambda 'macro 'error 'call/cc 'define 'nil 'atom
+                             'concat ' quote ' eq ' list ' car 'cdr 'print 'symbol-value 'gensym 'setcar
+                             'setcdr 'apply 'symbol 'symbol-name 'format 'clone 'unbind 'newline 'not
+                             'return-from 'throw 'string 'make-array 'array-get 'array-set 'sub-array 'array-length 
+                             'print-string 'consp 'listp 'integerp 'floatp 'characterp 'symbolp 'stringp
+                             'arrayp 'closurep 'macrop 'continuationp 'load-foreign-library 'create-package
+                             'in-package 'export-package 'create-image 'save-object 'load-object 'load-file 'profile
+                             'time 'env 'expand-macro 'eval 'break 'resume 'abort))
+
+Since we will be working with the length of this list quite often, it makes sense to capture it in another top-level object:
+
+  (define len-keywords-lst (length keywords-lst))
+
+Now, onto the already-defined top-level symbols. This list is usually only available via the System Browser, but there is hidden primitive called `env` (go ahead and try out this primitive in the Workspace) that can be used to get programmatic access to the list:
+
+  (define top-level-syms-lst (map car (env)))
+
+`map` and `car` are used because the `(env)` invocation produces a list of pairs of top-level symbols, and we're interested only in the names of the symbols for this exercise. 
+
+As earlier, we also capture the length of the top-level symbols list to speed things up:
+
+  (define len-top-level-syms-lst (length top-level-syms-lst))
+
+Finally, we create a combined list using the `concat` operator (and record its length):
+
+  (define atoms-lst (concat top-level-syms-lst keywords-lst))
+
+  (define len-atom-lst (+ len-top-level-syms-lst len-keywords-lst))
+
+Generating Random Expressions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Before we try our hand at generating random expressions, we need one more helper function to generate a random atom from our atoms list:
+
+  (defun generate-random-atom ()
+    (nth (generate-random-int 0 len-atom-lst) atoms-lst))
+
+This function generates a random integer between 0 and `len-atoms-lst`, and then uses this random integer to index into our atoms list (using the `nth` operator).
+
+Moving on to generating random expressions:
+
+  (defun generate-exp (max-depth curr-depth)
+    (if (eq curr-depth max-depth)
+        (generate-random-atom)
+      (if (< (random) 0.5)
+          (generate-random-atom)
+        (let ((count (generate-random-int 0 3))
+              (f (lambda (x) (generate-exp max-depth (+ curr-depth 1)))))
+          (map f (range 1 count 1))))))
+
+
+This function relies on the fact that S-expressions can be thought of as trees (this arises naturally from the fact that lists--which is what S-expressions are--are internally defined as CONS cells). The first parameter to the function dictates the depth of the to-be-generated S-expression (tree), while the second parameter helps us to keep track of where we are in the generation process (a value of zero indicates that we are at the root; this value gets incremented each time we descend a level in the tree).
+
+This second parameter, `curr-depth`, drives the behaviour of the function. If we are at the leaf of the tree (indicated by `max-depth` being equal to 'curr-depth'), we simply generate a random atom using the `generate-random-atom` function; if not, we generate a sub-tree.
+
+When we need to generate a sub-tree, we have a choice: we can either generate a 'proper' sub-tree, or a leaf (i.e., an atom). We do this by means of a coin toss (as indicated by checking whether the generated random number is less than 0.5). If the coin toss tells us to generate a sub-tree, we need to beseech the gods of fate one more time: now the question is, how many children should the sub-tree have? For the purpose of illustration, we restrict ourselves to a maximum of three childres; thus, our generated sub-tree could be of the form `()`, `(a)`, `(a b)`, or `(a b c)` (note that `a`, `b` and `c` could themselves be trees). This logic is implemented in the last three lines of the function. Note the use of `map` to call `generate-exp` recursively for the sub-tree; also the incrementing of the `curr-depth` variable.
+
+Putting It All Together
+~~~~~~~~~~~~~~~~~~~~~~~
+`fuzz-test` is the function that actually fuzz-tests pLisp:
+
+  (defun fuzz-test (max-tests-count max-depth)
+    (let ((i 1)
+          (exp))
+      (init-random-seed)
+      (while (<= i max-tests-count)
+        (set exp (generate-exp max-depth 0))
+        (print exp)
+        (try (eval exp) (catch (e) (print e)) nil)
+        (incf i))))
+
+Here's how it works:
+
+1. We pass it as parameters the number of tests to generate and the maximum depth of the trees to generate.
+2. It initializes the random seed by calling the 'init-random-seed` function we defined earlier.
+3. For as many times as indicated by the maximum tests count:
+   a. Create an expression by calling `generate-exp`
+   b. Print the generated expression for the record
+   c. Evaluate the expression by using the `eval` operator, after wrapping the evaluation in a try/catch block
+  
+To do the fuzz-testing, for example, you can evaluate this bit of code:
+
+  (fuzz-test 5 2)
+
+If all goes well, and you have not triggered a pLisp bug that's been lying in wait all this while, you will not have pLisp crash on you, but will instead see a bunch of exception complaining about ill-formed expressions, attempts to invoke objects that are not functions, and so on. In fact, it may be a better option to invoke the above expression in singel-expression mode by saving the pLisp image in GUI mode (to, say, 'plisp-fuzz-tesing.image'), exiting, and then running the command `plisp -i plisp-fuzz-testing.image -e '(fuzz-test 5 2)'`.
+
+You might have noticed that all our generated atoms are symbols: in a real-world scenario you would want to generate other types of atom like floats, integers, and strings. This can be done by suitably modifying the `generate-random-atom` function and is left as an exercise for the reader.
+
+And that brings us to the end of this tutorial. Fuzz testing is a great way to see whether your code breaks in unexpected ways. In fact, this tutorial has its genesis in the code I wrote to try and harden pLisp, and I even identified and fixed a few bugs that might not have been caught otherwise.
+
+Email me with questions, suggestions or comments at rajesh.jayaprakash@gmail.com. Suggestions are also welcome for future pLisp tutorial topics.
+
+Happy hacking!
