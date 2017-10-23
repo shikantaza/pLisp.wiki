@@ -143,7 +143,7 @@ This function relies on the fact that S-expressions can be thought of as trees (
 
 This second parameter, `curr-depth`, drives the behaviour of the function. If we are at the leaf of the tree (indicated by `max-depth` being equal to 'curr-depth'), we simply generate a random atom using the `generate-random-atom` function; if not, we generate a sub-tree.
 
-When we need to generate a sub-tree, we have a choice: we can either generate a 'proper' sub-tree, or a leaf (i.e., an atom). We do this by means of a coin toss (as indicated by checking whether the generated random number is less than 0.5). If the coin toss tells us to generate a sub-tree, we need to beseech the gods of fate one more time: now the question is, how many children should the sub-tree have? For the purpose of illustration, we restrict ourselves to a maximum of three childres; thus, our generated sub-tree could be of the form `()`, `(a)`, `(a b)`, or `(a b c)` (note that `a`, `b` and `c` could themselves be trees). This logic is implemented in the last three lines of the function. Note the use of `map` to call `generate-exp` recursively for the sub-tree; also the incrementing of the `curr-depth` variable.
+When we need to generate a sub-tree, we have a choice: we can either generate a 'proper' sub-tree, or a leaf (i.e., an atom). We do this by means of a coin toss (as indicated by checking whether the generated random number is less than 0.5). If the coin toss tells us to generate a sub-tree, we need to beseech the gods of fate one more time: now the question is, how many children should the sub-tree have? For the purpose of illustration, we restrict ourselves to a maximum of three children; thus, our generated sub-tree could be of the form `()`, `(a)`, `(a b)`, or `(a b c)` (note that `a`, `b` and `c` could themselves be trees). This logic is implemented in the last three lines of the function. Note the use of `map` to call `generate-exp` recursively for the sub-tree; also the incrementing of the `curr-depth` variable.
 
 Putting It All Together
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -162,7 +162,7 @@ Putting It All Together
 Here's how it works:
 
 1. We pass it as parameters the number of tests to generate and the maximum depth of the trees to generate.
-2. It initializes the random seed by calling the 'init-random-seed` function we defined earlier.
+2. It initializes the random seed by calling the `init-random-seed` function we defined earlier.
 3. For as many times as indicated by the maximum tests count:
    a. Create an expression by calling `generate-exp`
    b. Print the generated expression for the record
