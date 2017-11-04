@@ -4,4 +4,6 @@ link:../wiki/pLisp-Tutorial:-Developing-a-Bitcoin-Client[Developing a Bitcoin Cl
 
 link:../wiki/pLisp-Tutorial:-Developing-a-Unit-Testing-Framework[Developing a Unit Testing Framework in pLisp]
 
-link:../wiki//pLisp-Tutorial:-Developing-an-Object-System[Developing an Object System in pLisp]
+link:../wiki/pLisp-Tutorial:-Developing-an-Object-System[Developing an Object System in pLisp]
+
+link:../wiki/pLisp-Tutorial:-Fuzzing-pLisp[pLisp Tutorial: Fuzzing pLisp]
