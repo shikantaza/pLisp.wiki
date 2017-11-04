@@ -108,7 +108,7 @@ Finally, we create a combined list using the `concat` operator:
 
 Since we will be querying for the length of this list quite often, we store its length in a top-level object to speed things up:
 
-  (define len-atom-lst (+ len-top-level-syms-lst len-keywords-lst))
+  (define len-atom-lst (+ (length top-level-syms-lst) (length keywords-lst)))
 
 Generating Random Expressions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
