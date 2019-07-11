@@ -25,3 +25,9 @@ image:https://github.com/shikantaza/pLisp/blob/master/screenshots/debugger.png[p
 Help Window
 ~~~~~~~~~~~
 image:https://github.com/shikantaza/pLisp/blob/master/screenshots/help_window.png[pLisp Helo Window]
+
+Object Inspector
+~~~~~~~~~~~~~~~~
+image:https://github.com/shikantaza/pLisp/blob/master/screenshots/object_inspector1.png[pLisp Object Inspector]
+
+image:https://github.com/shikantaza/pLisp/blob/master/screenshots/object_inspector2.png[pLisp Object Inspector]
