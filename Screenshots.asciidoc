@@ -31,3 +31,7 @@ Object Inspector
 image:https://github.com/shikantaza/pLisp/blob/master/screenshots/object_inspector1.png[pLisp Object Inspector]
 
 image:https://github.com/shikantaza/pLisp/blob/master/screenshots/object_inspector2.png[pLisp Object Inspector]
+
+Stepper
+~~~~~~~
+image:https://github.com/shikantaza/pLisp/blob/master/screenshots/stepper.png[pLisp Stepper]
