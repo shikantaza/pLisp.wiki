@@ -80,7 +80,7 @@ Before running pLisp, ensure that the PATH environment variable has been updated
 
 === OS X
 
-I am working on an OS X bundle for pLisp, till then we need to compile it from source for OS X.
+Extract the provided DMG file to any location and double-click on the pLisp.app folder/icon to run pLisp. Note: This will work for earlier versions of OSX before Monterey; there are issues ("Invalid continuation object" exception) in Monterey, I am looking into it.
 
 == How to build pLisp from the source?
 
@@ -98,6 +98,8 @@ All these packages can be installed using the package manager that comes with yo
 
 === OS X
 
+(Note: please see comment above on compatibility with Monterey)
+
 * Install pkg-config using Homebrew (http://brew.sh)  
 
 * Install GTK3 using the jhbuild system (https://wiki.gnome.org/Projects/GTK+/OSX/Building):
@@ -110,7 +112,7 @@ All these packages can be installed using the package manager that comes with yo
 
     jhbuild build gtksourceview3
 
-* Install LLVM/Clang 11.0 using the DMG file from the LLVM website (http://releases.llvm.org/download.html#8.0.0), or using Homebrew
+* Install LLVM/Clang 11.0 using the DMG file from the LLVM website (https://github.com/llvm/llvm-project/releases/download/llvmorg-11.0.0/clang+llvm-11.0.0-x86_64-apple-darwin.tar.xz), or using Homebrew
 
 * Install the Boehm Garbage Collector (https://www.hboehm.info/gc/gc_source/) using './configure; make; sudo make install'.
 
