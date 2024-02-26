@@ -63,7 +63,7 @@ pLisp can be installed using the 'dpkg' command (sudo dpkg -i <plisp deb file>).
   libgtk-3-0
   libgtksourceview-3.0-0
   libffi6
-  tcc
+  tcc (required only for 32-bit)
 
 Note: If you get the error "tcc: error: file '/usr/local/lib/tcc/libtcc1.a' not found" on launching pLisp after installation, create a symbolic link to this file (found in the installation directory of tcc) in /usr/local/lib/tcc. I am investigating this.
 
@@ -80,62 +80,81 @@ Before running pLisp, ensure that the PATH environment variable has been updated
 
 === OS X
 
-Extract the provided DMG file to any location and double-click on the pLisp.app folder/icon to run pLisp. Note: This will work for earlier versions of OSX before Monterey; there are issues ("Invalid continuation object" exception) in Monterey, I am looking into it.
+Unzip the downloaded zip file and move the pLisp application (pLisp.app) to the directory of your choice (typically 'Applications'). You can then run pLisp as you w ould any other OS X application (from the Launcher, Spotlight, and so on). Please note that this will launch pLisp in the current user’s home directory, so if you would like automatic opening of an image on startup, you should create/save the image as 'plisp.image' in your home directory.
 
 == How to build pLisp from the source?
 
-=== Linux
+=== Linux - 32-bit
 
-You will need GCC and the make utility to install pLisp. In addition, the following dependencies need to be taken care of:
+
+
+You will need autoconf, automate, libtool, and GCC to install pLisp. In addition, the following dependencies need to be taken care of:
 
 * Flex and Bison
 * The link:http://www.gtk.org/[GTK+] 3.0 development package (libgtk-3-dev)
 * The link:https://wiki.gnome.org/Projects/GtkSourceView[GtkSourceView] development package (libgtksourceview-3.0-dev)
-* The link:http://bellard.org/tcc/[Tiny C Compiler] development package (libtcc-dev)
+* link:http://bellard.org/tcc/[Tiny C Compiler] (tcc and libtcc-dev)
 * The link:https://sourceware.org/libffi/[libffi] package (libffi6)
+* The https://www.hboehm.info/gc/gc_source/[Boehm Garbage Collector]
+
+All these packages can be installed using the package manager that comes with your distro or from the package’s home page.
+
+To build and install pLisp, type './configure', 'make', and 'sudo make install'.
+
+=== Linux - 64-bit
+
+You will need autoconf, automate, libtool, and GCC to install pLisp. In addition, the following dependencies need to be taken care of:
+
+* Flex and Bison
+* The link:http://www.gtk.org/[GTK+] 3.0 development package (libgtk-3-dev)
+* The link:https://wiki.gnome.org/Projects/GtkSourceView[GtkSourceView] development package (libgtksourceview-3.0-dev)
+* link:https://github.com/llvm/llvm-project/releases/download/llvmorg-11.0.0/clang+llvm-11.0.0-x86_64-linux-gnu-ubuntu-20.04.tar.xz[LLVM/Clang] (pLisp has been ported to use LLVM 11.0.0; may not compile with earlier or later versions of LLVM)
+* The link:https://sourceware.org/libffi/[libffi] package (libffi6)
+* The https://www.hboehm.info/gc/gc_source/[Boehm Garbage Collector]
 
 All these packages can be installed using the package manager that comes with your distro.
 
+To build and install pLisp, type './configure LLVMDIR=<llvmdir>' (where <llvmdir> is the directory where LLVM/Clang is installed), 'make', and 'sudo make install'.
+
 === OS X
 
-(Note: please see comment above on compatibility with Monterey)
+==== Option #1: The conventional route
 
-* Install pkg-config using Homebrew (http://brew.sh)  
+The same steps to be followed for Linux 64-bit can be followed, with the dependencies to be installed using Homebrew. pLisp will be installed in /usr/local/bin, and you can invoke it from a Terminal session (or create an OS X command script).
 
-* Install GTK3 using the jhbuild system (https://wiki.gnome.org/Projects/GTK+/OSX/Building):
+==== Option #2: Building and deploying pLisp as an OS X application
 
-    ./gtk-osx-build-setup.sh
-    jhbuild bootstrap
-    jhbuild build meta-gtk-osx-bootstrap meta-gtk-osx-gtk3
+(Note: due to issues with the app bundling process for OS X, we need to start with an existing app bundle for building/deploying pLisp in OS X)
 
-* Install GtkSourceView3, again using jhbuild:
+You will need link:https://brew.sh[Homebrew] to install pLisp’s dependencies. Install the toolchain and packages mentioned above for Linux (64 bit) using Homebrew.
 
-    jhbuild build gtksourceview3
+Once these dependencies have been installed, install pLisp by following these steps:
 
-* Install LLVM/Clang 11.0 using the DMG file from the LLVM website (https://github.com/llvm/llvm-project/releases/download/llvmorg-11.0.0/clang+llvm-11.0.0-x86_64-apple-darwin.tar.xz), or using Homebrew
+* Download the latest zip file (e.g., pLisp-0.1.30.zip) from the 'pLisp/downloads/osx' directory.
+* Copy/Move the pLisp.app directory from the above zip file to a directory of your choice (say, TEMP; e.g., ~/temp).
+* Open a Terminal and navigate to the 'pLisp/scripts' directory.
+* Update the PATH, CFLAGS, and LLVMDIR in the build_osx_dmg.sh script in this directory to match your setup.
+* run 'sh ./build_osx_dmg.sh TEMP/pLisp.app TEMP/plisp'. This will build pLisp and update the pLisp.app directory with the latest version.
+* Drag/Move the updated pLisp.app directory to the Applications directory.
 
-* Install the Boehm Garbage Collector (https://www.hboehm.info/gc/gc_source/) using './configure; make; sudo make install'.
-
-* Install pLisp by entering into a jhbuild shell and typing './configure LLVMDIR=<llvmdir>' (where <llvmdir> is the directory where LLVM/Clang is installed), 'make', and 'sudo make install' at the command line after navigating to the directory to which you downloaded/extracted the pLisp files.
-
+Once thus installed, pLisp can be invoked by the usual means (Launcher, Spotlight, etc.).
 
 === Windows
 
 * Install link:www.msys2.org[MSYS2]
-
 * Install gcc, make, flex, bison, pkg-config, GTK3, GtkSourceView3 using the pacman utility from an MSYS2 shell:
 
     pacman -S <package name>
 
 * Install the link:http://bellard.org/tcc/[Tiny C Compiler]. You will have to do it the './configure; make; sudo make install' way.
-
+* Install the https://www.hboehm.info/gc/gc_source/[Boehm Garbage Collector] using './configure; make; sudo make install'.
 * Install pLisp from the MSYS2 shell by './configure', 'make' and 'sudo make install' at the command line after navigating to the directory to which you downloaded/extracted the pLisp files.
 
 Note: pLisp can be installed on Cygwin; however, issues with compiling TCC on Cygwin make this quite cumbersome.
 
 == How do I report bugs and other issues?
 
-You can email me at rajesh dot jayaprakash at gmail dot com, or use the ‘Issues’ feature above.
+You can email me at rajesh dot jayaprakash at pm dot me, or use the ‘Issues’ feature above.
 
 == Where is the documentation?
 
