@@ -186,6 +186,6 @@ image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testi
 
 As expected, test case #1 (where we were expecting an incorrect type of exception to be thrown) fails, while the other test cases pass.
 
-And that brings us to the end of this tutorial. Feel free to email me at rajesh.jayaprakash@gmail.com with comments, questions, or suggestions. I am also open to suggestions for future pLisp tutorial topics.
+And that brings us to the end of this tutorial. Feel free to email me at rajesh dot jayaprakash at pm dot me with comments, questions, or suggestions. I am also open to suggestions for future pLisp tutorial topics.
 
 Happy hacking!
