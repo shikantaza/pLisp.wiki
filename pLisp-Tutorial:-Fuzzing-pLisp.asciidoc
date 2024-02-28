@@ -33,7 +33,7 @@ To do this, open the Workspace window either by clicking on the Workspace icon i
 image:https://github.com/shikantaza/pLisp/blob/master/tutorials/plisp_unit_testing/workspace.png[Workspace]
 Click on the broom icon in the Workspace window to clear its contents. You are now ready to type stuff into the window.
 
-Now type the following code in the Workspace and executing it either by pressing Control+Enter or by selecting the text and clicking on the Evaluate button on the toolbar:
+Now type the following code in the Workspace and execute it either by pressing Control+Enter or by selecting the text and clicking on the Evaluate button on the toolbar:
 
   (create-package "fuzz-testing-example")
 
@@ -169,6 +169,6 @@ You might have noticed that all our generated atoms are symbols: in a real-world
 
 And that brings us to the end of this tutorial. Fuzz testing is a great way to see whether your code breaks in unexpected ways. In fact, this tutorial has its genesis in the code I wrote to try and harden pLisp, and I even identified and fixed a few bugs that might not have been caught otherwise.
 
-Email me with questions, suggestions or comments at rajesh.jayaprakash@gmail.com. Suggestions are also welcome for future pLisp tutorial topics.
+Email me with questions, suggestions or comments at rajesh dot jayaprakash at pm dot me. Suggestions are also welcome for future pLisp tutorial topics.
 
 Happy hacking!
